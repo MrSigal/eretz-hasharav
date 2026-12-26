@@ -1,0 +1,26 @@
+// Every blow has its own body: the heroine swings back, leaps, lunges, sweeps, slams, throws, punches, and calls each power in another way.
+// A pose is {m: move, s: when it began, T: how long, q: the part of it in which the blow lands}. Six pictures a move, in eight directions.
+const POSES = new Set(['hook', 'lunge', 'smash', 'sweep', 'toss', 'rise', 'sky', 'stomp', 'burst', 'jab', 'kneel', 'pray', 'leap']);
+function pose(m, T, q = .4, o = {}) { P.pose = {m, s: now, T, q, ...o}; }
+function poseF(p) { const k = (now - p.s) / p.T, q = p.q; if (k >= q) return k < q + (1 - q) * .4 ? 4 : 5; const from = q * p.T < .13 ? 2 : 0; return Math.min(3, from + Math.floor(k / q * (4 - from))); }
+const poseOn = () => { const p = P.pose; if (!p) return null; if (now - p.s >= p.T || now < p.s || p.atk && P.atkT <= 0) return P.pose = null; return P.dead || P.mount || P.swim || P.zip || P.dash > 0 || P.bowT > 0 || P.hurt > 0 || P.fish || P.eat > 0 ? null : p; };
+var heroAct = (n, T = .6) => { const m = {skyshot: 'kneel', skycast: 'sky', spin: 'sweep'}[n] || n; if (!POSES.has(m)) return; pose(m, T, {leap: .75, smash: .6}[m] || .45, n === 'spin' ? {spin: 1} : {}); };
+{ const h0 = heroName; heroName = function () { const p = poseOn(), d = P.d8 || 0; if (p) return `s_${p.m}_${p.spin ? Math.floor((now - p.s) * 30) % 8 : d}_${p.spin ? 4 : poseF(p)}`; if (P.spin > 0 && P.atkK === 'slash' && !P.dead && !P.mount) return `s_sweep_${d}_4`; return h0(); }; }
+function poseAng(n, a) { // the tool turns smoothly from one picture to the next
+  const p = P.pose; if (!p || p.spin) return a; if (p.m === 'lunge' && P.stA != null) { const f = +n.slice(-1); return P.stA + (f < 3 ? (Math.cos(P.stA) < 0 ? .25 : -.25) * (3 - f) / 3 : 0); } const f = poseF(p), B = ATLAS['h_' + n.slice(0, -1) + (f + 1)]; if (!B || f > 4) return a; const k = (now - p.s) / p.T, q = p.q, lo = f < 4 ? q * f / 4 : q, hi = f < 4 ? q * (f + 1) / 4 : q + (1 - q) * .4; let da = B[8] - a; if (da > Math.PI) da -= 6.283; if (da < -Math.PI) da += 6.283; return a + da * clamp((k - lo) / (hi - lo), 0, 1) * .7; }
+const landFx = (x, y, r, big) => { fx.push({k: 'ringo', x, y, t: .32, T: .32, r}); puff(x, y, big ? 22 : 12, ['#e9d3a0', '#cbb58a', '#fff3d6'], 110, 55, .55); cam.shake = Math.max(cam.shake, big ? 6 : 4); };
+// ---- which blow gets which body ----
+{ const c0 = cast; cast = function (k) {
+    const s0 = P.strk, b0 = booms.length, z0 = cds[k] || 0, mp = S.mp; c0(k);
+    if (k === 'slash') { const h = heldTool(), t = h && h.tool, foe = targets().some(e => !e.dead && dist(e, P) < 125 + (e.r || 0)), n = P.combo;
+      if (t === 'boom') { if (booms.length > b0) pose('toss', .42, .3); return; } if (!P.strk || P.strk === s0 || P.atkT <= 0) return; const run = P.sprint && P.moving;
+      const set = (m, at, T, cd) => { if (at) P.strk.t = at; if (T) P.atkD = P.atkT = T; if (cd) cds.slash = Math.max(cds.slash, cd); pose(m, P.atkD, P.strk.t / P.atkD, {atk: 1}); };
+      if (t === 'sword') { if (run) { P.stA = Math.atan2(P.fy * .85, P.fx); set('lunge', .1, .34); } else if (n === 2) set('hook'); else if (n === 3) { set('leap', .19, .46, .5); const f = P.strk.f; P.strk.f = () => { f(); landFx(P.x + P.fx * 26, P.y + P.fy * 22, 40, 1); }; } }
+      else if (t === 'spear') { if (n === 3) { set('sweep', .12, .36, .4); const D = atk(); P.strk.f = () => { let hit = 0; mow(P.x, P.y, 44); fx.push({k: 'arc', a: Math.atan2(P.fy, P.fx), t: .2, T: .2, R: 62, s: P.flip ? -1 : 1, big: 1}); for (const e of targets().slice()) { const d = dist(e, P) || 1, dx = (e.x - P.x) / d, dy = (e.y - P.y) / d; if (d < 66 + e.r && (d < 26 || dx * P.fx + dy * P.fy > -.1)) { hurtFoe(e, D * 1.15 * rnd(.9, 1.1), dx, dy, 190, false); hit = 1; } } if (hit) { P.edge = 0; wear(); hitS = .05; cam.shake = Math.max(cam.shake, 3); } }; } else set('lunge', n === 4 ? .12 : 0, n === 4 ? .38 : .3, n === 4 ? .42 : 0); }
+      else if (t === 'hammer') { P.hamN = P.comboT > 0 && now - (P.hamA || -9) < 1.6 ? (P.hamN || 0) % 3 + 1 : 1; P.hamA = now; if (foe && P.hamN === 2) set('rise'); else if (foe && P.hamN === 3) { set('leap', .34, .62); const f = P.strk.f; P.strk.f = () => { f(); landFx(P.x + P.fx * 28, P.y + P.fy * 24, 62, 1); }; } else set('smash'); }
+      else if (t === 'axe') { if (foe && n === 2) set('sweep', .13); else if (foe && n === 3) { set('smash', .2, .46, .5); const f = P.strk.f; P.strk.f = () => { f(); landFx(P.x + P.fx * 26, P.y + P.fy * 22, 38, 0); }; } }
+      else if (!t || !['pick', 'spade', 'can', 'rod', 'hook', 'bow'].includes(t)) { if (n === 3) set('rise', .1, .34); else set('jab', n === 1 ? .08 : .1); }
+      return; }
+    if (!(ABIL[k] && ABIL[k].mp) || (cds[k] || 0) <= z0) return; const m = {spike: 'stomp', ice: 'burst', bolt: 'sky', storm: 'sky', heal: 'pray'}[k]; if (m) pose(m, k === 'heal' ? .75 : .6, .22); }; }
+{ const s0 = special; special = function () { const t0 = specT, h = heldTool(); s0(); if (specT <= t0 || !h) return; const [m, T, q] = {sword: ['sweep', .45, .2], spear: ['lunge', .5, .12], hammer: ['leap', .6, .2], bow: ['kneel', .75, .3], boom: ['toss', .5, .2]}[h.tool] || []; if (h.tool === 'spear') P.stA = Math.atan2(P.fy * .85, P.fx); if (m) { P.castT = 0; pose(m, T, q); } }; }
+{ const b0 = throwBomb; throwBomb = function (h) { const n = bombs.length; b0(h); if (bombs.length > n) pose('toss', .4, .25); }; }

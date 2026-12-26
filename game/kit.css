@@ -1,0 +1,111 @@
+/* ==== the interface: peach paper, thin carved wood, small diamonds ==== */
+:root{--paper:#f6c998;--paper2:#fbdcb2;--paper3:#e0ae7c;--ink:#2e1a12;--text:#4a2c1c;--soft:#7d4d2c;--wood:#cf9a6b;--wood2:#8f5f3a;--panel:#f6c998;--panel2:#fbdcb2;--line:#8f5f3a;--brick:#a8341c;--milk:#fff0d4;
+--kw:url(assets/kit_win.png) 18 fill/36px;--kh:url(assets/kit_hot.png) 12 fill/24px;--ks:url(assets/kit_slot.png) 12 fill/24px;--kd:url(assets/kit_dslot.png) 12 fill/24px;--kb:url(assets/kit_btn.png) 9 fill/18px;--kb2:url(assets/kit_btn2.png) 9 fill/18px;--kp:url(assets/kit_plate.png) 11 fill/22px;--kg:url(assets/kit_gauge.png) 9 fill/18px}
+.pan,#dlg .box,.btn,#title .btn,#title .btn.gold,.pan header h2,#cbox,#qbox:not(:empty),#mini,#hotbar,#prompt,#hint,#toast:not(:empty),#adv,#learn,#mpc,#tip,#lvl,#face,.chp,.tag.say b,#bossbar div,#fxs span,.slot,.ab,#btabs button{image-rendering:pixelated;box-sizing:border-box}
+/* windows */
+.pan,#dlg .box{border:0 solid transparent;border-width:22px 24px 24px;border-image:var(--kw) stretch;background:none;filter:drop-shadow(0 6px 0 rgba(46,26,18,.35))}
+.pan{padding:14px 0 0;margin:20px 0 0;color:var(--text)}
+.pan header{inset:-46px 20px auto;height:52px}.pan header h2{min-width:230px;height:52px;border:0 solid transparent;border-width:12px 26px;border-image:var(--kp) stretch;padding:0 12px;color:var(--text);text-shadow:none;font-size:29px;overflow:visible;position:relative}
+.pan header h2::before,.pan header h2::after{content:"";position:absolute;top:50%;width:46px;height:48px;margin-top:-24px;background:url(assets/kit_gem.png) center/46px 48px no-repeat;scale:.62}.pan header h2::before{right:-58px}.pan header h2::after{left:-58px}
+.pan header button{left:-38px;top:8px}.pan main{padding:4px 8px 6px}.pan h3,#dlg h3,#tip b,#adv small,#learn b,#mpc h3,.dia b{color:var(--brick)}
+/* buttons */
+.btn,.btn.alt,#title .btn,.btn.gold,#title .btn.gold,.btn.on,.btn.bad,.opt .btn.on,#prompt,#hint{border:0 solid transparent!important;border-width:10px 16px 12px!important;border-image:var(--kb) stretch!important;background:none!important;color:var(--text)!important;text-shadow:none!important;padding:0 6px!important}
+.btn.gold,#title .btn.gold,.btn.on,.btn.bad,.opt .btn.on{border-image:var(--kb2) stretch!important;color:#5a1206!important}
+.btn:hover,#title .btn:hover{filter:brightness(1.07)}.row .btn,.btools .btn,.lkr .btn,.bneed .btn,.wb .btn{border-width:8px 12px 10px!important;padding:0 4px!important}
+#title .btn{min-height:58px}
+/* slots */
+.slot,.ab,.wear .slot,#hotbar .slot,#hotbar .slot:not(.on),.slot:hover,#hotbar .slot:not(.on):hover{border:0 solid transparent;border-image:none;background:url(assets/kit_slot.png) center/100% 100% no-repeat;box-shadow:none}
+.slot.on,#hotbar .slot.on{background:url(assets/kit_slot.png) center/100% 100% no-repeat;box-shadow:none;outline:4px solid #a8341c;outline-offset:-3px;z-index:1}.slot.out{outline:0}
+.row,.row2,.rec,.bkc,.wcard,.dif,.km,.cgr,.fur,.tree .rec{background:#fbdcb2;box-shadow:0 0 0 2px #cf9a6b;color:var(--text)}.rec.off{background:#f6cfa2}.rec:hover,.rec:not(.off):hover,.bkc:hover,.km:hover{background:#fff0d4;box-shadow:0 0 0 2px #8f5f3a}
+.row span,.rec small,.hint,.row small,.nt,.fh,.wt small{color:var(--soft)}.row .ic,.rec .ic,.wcard .ic,#dlg .pt,#mpc .pic,#lkc{background:#e0ae7c;box-shadow:0 0 0 2px #8f5f3a}
+.tabs button,#mpf button,#mpz button,.dia article{background:#e0ae7c;color:var(--text);box-shadow:0 0 0 2px #8f5f3a}.tabs button:hover,#mpf button:hover,#mpz button:hover{background:#fbdcb2;color:var(--text)}.tabs .on,#mpf .on,.tabs .on:hover,#mpf .on:hover{background:#fff0d4;color:var(--brick);box-shadow:0 0 0 2px #8f5f3a,inset 0 -5px #cf9a6b}
+textarea,input,.fld input,#bq,#chat input{background:#fff0d4!important;color:var(--text)!important;box-shadow:0 0 0 2px #8f5f3a!important}
+.keys kbd,#prompt kbd,#hint kbd,.km kbd{background:#fff0d4;color:var(--text);box-shadow:0 0 0 2px #8f5f3a,0 3px 0 2px #8f5f3a}
+/* talking */
+#dlg .box{padding:0 2px;min-height:200px}#dlg .pt{box-shadow:0 0 0 2px #2e1a12,0 0 0 6px #cf9a6b,0 0 0 8px #2e1a12;background:#e0ae7c}#dlg p{color:var(--text)}
+/* her face, and four thin bars beside it */
+#me{position:fixed;left:12px;top:12px;right:auto;width:auto;display:block}#pw{position:relative;display:block}
+#face{display:block;position:absolute;left:0;top:0;width:104px;height:125px;background:url(assets/kit_face.png) center/104px 125px no-repeat;border:0;box-shadow:none;overflow:hidden}#face canvas{position:absolute;left:19px;top:36px;width:66px;height:72px;image-rendering:pixelated;object-fit:none}
+#lvl{position:absolute!important;inset:112px auto auto 0!important;width:104px;margin:0;display:flex;justify-content:center;gap:8px;translate:0;transform:none;border:0 solid transparent;border-width:6px 10px;border-image:var(--kp) stretch;background:none;box-shadow:none;padding:0;color:var(--brick);font-size:23px}#lvl::before{color:var(--text);opacity:1}
+#bars{position:absolute;left:112px;top:28px;right:auto;bottom:auto;display:grid;gap:3px;grid-template-columns:auto;direction:ltr;align-items:start}
+#bars .bar#hp,#bars .bar#mp,#bars .bar#st,#bars .bar#fd{position:relative;width:196px;height:22px;margin:0;padding:0;border:0 solid transparent;border-width:6px 7px;border-image:var(--kg) stretch;background:none;box-shadow:none!important;order:0}#bars .bar#hp{width:226px;height:26px}#bars .bar#st{width:180px}#bars .bar#fd{width:164px}
+#hp i,#mp i,#st i,#fd i,#hp u,#mp u,#st u,#fd u{left:-1px;right:auto;top:-1px;bottom:-1px;height:auto!important;max-width:calc(100% + 2px);box-shadow:inset 0 4px rgba(255,255,255,.32),inset 0 -3px rgba(60,10,10,.18);transition:width .16s linear}
+#hp i,#mp i,#st i,#fd i{width:var(--p,50%)!important}#hp u,#mp u,#st u,#fd u{width:var(--u,50%)!important}
+#hp{--b:#dc3a34}#mp{--b:#3aa99a}#st{--b:#58b53c}#fd{--b:#ec8f2e}#st.tired{--b:#a58c52}.bar>canvas{left:100%;bottom:auto;top:50%;translate:10px -50%;scale:.8}
+#hp b{left:8px;bottom:auto;top:50%;translate:0 -50%;font-size:18px;color:#fff}
+.bar#xp{position:absolute;left:112px;top:auto;margin:0;width:150px}#me .bar#xp{position:absolute!important;left:0;top:112px;bottom:auto;width:196px;height:8px;margin:0;box-shadow:0 0 0 2px #2e1a12!important;background:#4a2c1c;--b:#f1c232}
+/* clock, map and task on the other side */
+#cbox{top:12px;right:12px;width:196px;border:0 solid transparent;border-width:16px 18px;border-image:var(--kw) stretch;border-image-width:26px;background:none;box-shadow:none;padding:52px 0 0;color:var(--text)}#cbox::before{top:-4px}#cbox u{top:8px}#cbox #clock,#cbox #clock b{color:var(--text)}#cbox #clock small{color:var(--soft)}#cbox #purse{background:#fff0d4;box-shadow:0 0 0 2px #8f5f3a;color:var(--brick)}
+#mini{top:auto;left:auto;right:12px;bottom:14px;width:176px;padding:0;border:0 solid transparent;border-width:14px;border-image:var(--kw) stretch;border-image-width:26px}#mini canvas{width:148px;height:148px;box-shadow:0 0 0 2px #2e1a12;background:#4a2c1c}#where{position:absolute;left:0;right:0;top:-46px;margin:0;color:var(--milk)}
+#qbox:not(:empty){top:calc(var(--cb,214px) + 8px);right:12px;width:236px;border:0 solid transparent;border-width:12px 14px;border-image:var(--kw) stretch;border-image-width:26px;background:none;box-shadow:none;padding:2px 2px;color:var(--text)}#qbox .sd{color:var(--soft)}#qbox p:first-of-type::before{background:#c9762a}
+/* the belt hangs from the top, with a wing at each end */
+#hotbar{top:10px;bottom:auto;left:50%;border:0 solid transparent;border-width:9px 11px;border-image:var(--kh) stretch;border-image-width:22px;background:none;box-shadow:none;padding:0;gap:0;overflow:visible}
+#hotbar::before,#hotbar::after{content:"";position:absolute;top:50%;margin-top:-44px;width:84px;height:74px;background:url(assets/kit_wing.png) center/84px 74px no-repeat;image-rendering:pixelated}#hotbar::before{left:-93px}#hotbar::after{right:-93px;transform:scaleX(-1)}
+#hname{bottom:auto!important;top:calc(var(--sl) + 40px)!important;color:var(--milk)}
+#prompt{bottom:96px!important}#hint{bottom:150px!important}#ban{top:calc(var(--sl) + 78px)}#region{top:max(24%,214px)}#bossbar{top:calc(var(--sl) + 66px)}#toast:not(:empty){top:max(18%,176px)}
+#bar{right:214px;bottom:14px}#loot{right:16px;bottom:250px}#fxs{top:166px;left:14px}#learn{left:14px;bottom:26px}#chlog{bottom:130px}#chat{bottom:150px}
+#toast:not(:empty),#adv,#learn,#mpc,#tip{border:0 solid transparent;border-width:12px 14px;border-image:var(--kw) stretch;border-image-width:26px;background:none;box-shadow:none;padding:2px 6px;color:var(--text)}#adv{right:12px;top:calc(var(--qb,300px) + 8px)}
+.tag.say b{background:#fbdcb2;color:var(--text);box-shadow:0 0 0 2px #2e1a12,0 0 0 4px #cf9a6b,0 0 0 6px #2e1a12}
+#bossbar div{height:26px;border:0 solid transparent;border-width:7px 9px;border-image:var(--kg) stretch;background:none;box-shadow:none!important;padding:0}#bossbar i{background:#dc3a34;box-shadow:inset 0 4px rgba(255,255,255,.3)}
+#ban h2,#intro h2,#bname b{color:#ffd486}
+.pan .opt input{box-shadow:0 0 0 3px #8f5f3a!important;background:linear-gradient(#72b944,#4d8f2c) 0/var(--v,50%) 100% no-repeat,#e0ae7c!important}
+/* the bag: Noga and what she wears on one side, everything she carries on the other */
+.pan:has(#bagw){width:min(1130px,100%)}#bagw{gap:18px;grid-template-columns:auto minmax(0,1fr)}
+.pan:has(#bagw) .grid{background:none;box-shadow:none;padding:0;gap:3px}.pan:has(#bagw) .grid.belt{box-shadow:none;margin-top:12px;padding-top:12px;border-top:3px solid #cf9a6b}
+#btabs{display:flex;gap:4px;margin:14px 0 0;padding:0;border-bottom:4px solid #8f5f3a}#btabs button{display:flex;align-items:center;gap:8px;min-width:128px;min-height:52px;padding:4px 14px;background:#e0ae7c;color:var(--text);font:inherit;font-weight:800;font-size:22px;border:0;box-shadow:0 0 0 2px #8f5f3a}#btabs button.on{background:#fff0d4;color:var(--brick);translate:0 2px}#btabs button:hover{background:#fbdcb2}
+.chp{display:grid;grid-template-columns:172px auto;gap:14px 16px;align-content:start;justify-content:center;background:#fbb986;box-shadow:0 0 0 2px #8f5f3a;padding:16px}.chp .her{background:#cf9a6b;box-shadow:0 0 0 2px #8f5f3a;height:226px;display:grid;place-items:end center;padding-bottom:14px}.chp .her canvas{image-rendering:pixelated}
+.chp .eq{display:grid;grid-template-columns:repeat(2,var(--sl));gap:6px 10px;align-content:start}.chp .eq p{grid-column:1/-1;margin:2px 0 -2px;font-weight:700;font-size:20px;color:var(--soft)}.chp .wear{display:contents}.chp .wear span{display:none}
+.chp .st{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.chp .st div{background:#e0ae7c;box-shadow:0 0 0 2px #8f5f3a;display:grid;justify-items:center;gap:0;padding:6px 4px;font-weight:800;font-size:21px;line-height:1.1}.chp .st small{font-size:17px;font-weight:600;color:var(--soft)}
+#bagw .cft{min-width:0}#bagw.char .cft{display:none}#bagw:not(.char) .chp{display:none}#bagf{justify-content:flex-start}
+@media(max-height:680px){#bars .bar#mp,#bars .bar#st,#bars .bar#fd{height:20px}#bars .bar#hp{height:24px}.chp .her{height:180px}}
+#face canvas{object-fit:fill;left:19px;top:47px;width:66px;height:58px}
+#bars .bar#hp{width:178px}#bars .bar#mp{width:166px}#bars .bar#st{width:154px}#bars .bar#fd{width:142px}#me .bar#xp{width:178px}.bar>canvas{translate:6px -50%;scale:.7}
+@media(max-width:1500px){#hotbar::before,#hotbar::after{width:63px;height:56px;margin-top:-34px;background-size:63px 56px}#hotbar::before{left:-72px}#hotbar::after{right:-72px}}
+#qbox:not(:empty){padding:2px 12px 4px}#toast:not(:empty){top:auto;bottom:206px;padding:2px 14px}#adv{padding:4px 14px}
+#hud:has(~ #dlg:not(.hide)) #toast:not(:empty),body:has(#dlg:not(.hide):not(:empty)) #toast:not(:empty){bottom:270px}
+#film{position:fixed;inset:0;z-index:70;background:#080610;overflow:hidden;cursor:pointer;animation:fade .5s}#film.out{opacity:0;transition:opacity .6s;pointer-events:none}#film>canvas:first-child{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#film i{position:absolute;left:0;right:0;height:11vh;background:#080610;animation:flbar 1s both}#film .bt{top:0;--y:-100%}#film .bb{bottom:0;height:17vh;--y:100%}@keyframes flbar{from{transform:translateY(var(--y))}}
+#film p{position:absolute;left:5vw;right:5vw;bottom:0;height:17vh;margin:0;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(28px,4.6vh,56px);line-height:1.25;color:#fff0d4;opacity:0;transition:opacity .35s;-webkit-mask-image:linear-gradient(270deg,#000 calc(var(--n,1)*110% - 10%),transparent calc(var(--n,1)*110%));mask-image:linear-gradient(270deg,#000 calc(var(--n,1)*110% - 10%),transparent calc(var(--n,1)*110%))}#film p.on{opacity:1}
+#film .lg{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:min(760px,70vw);opacity:0;image-rendering:pixelated}#film button{position:absolute;left:18px;top:14px;background:none;color:#c9b8a0;font-size:20px;border:0;opacity:.75;z-index:2}#film button:hover{color:#fff;opacity:1}
+.infilm #hud,.infilm #veil,.infilm .tag{visibility:hidden}
+/* ==== nothing on top of anything, and everything readable ==== */
+#cbox #clock{padding-top:5px}
+/* friends, effects and tips share the left side */
+#fxs{top:170px;grid-template-columns:repeat(3,auto);gap:4px}#crew{top:234px;gap:4px}#crew div{box-sizing:border-box;width:222px;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;column-gap:8px}#crew i{grid-row:2;grid-column:1/-1;width:auto}#crew small{white-space:nowrap;color:#f3e2c4}#crew div,#chlog div,#fxs span{background:rgba(38,18,10,.66);padding:3px 8px 4px}#fxs span{padding:1px 8px}#chlog div{width:fit-content;max-width:100%;margin-bottom:3px;flex:none}
+#chlog{bottom:26px;max-height:max(56px,calc(100vh - 450px));display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}#hud:has(#learn.on) #chlog{bottom:190px;max-height:max(56px,calc(100vh - 614px))}
+/* what was picked up is listed beside the task card, not over it */
+#loot{right:264px;top:296px;bottom:auto;flex-direction:column}@media(max-height:740px){#loot div:nth-child(n+4){display:none}}
+#qbox [hidden]{display:none}#qbox .more::before{display:none}#qbox .more{color:var(--brick);margin:0}
+.code{text-align:right}.difs:has(>:nth-child(4)){grid-template-columns:1fr 1fr}.act+div>h3,.nt+div>h3,.rows+div>h3{margin-top:18px}
+.pan,#dlg .box,#learn,#tip,#adv{--dim:#7d4d2c}.tasks{margin:0 0 14px;padding-inline-start:22px;line-height:1.4}
+/* middle column: belt, item name, boss, banner; toast, hint and prompt below */
+#bossbar{top:calc(var(--sl) + 74px)}#bossbar:not(.hide)~#ban{top:calc(var(--sl) + 146px)}#ban:not(.hide)~#region{visibility:hidden}
+#ban h2{width:max-content;max-width:100%;margin:0 auto;padding:0 40px;background:linear-gradient(90deg,transparent,rgba(38,18,10,.72) 12% 88%,transparent)}
+#ban{padding:0;max-width:min(680px,calc(100vw - 540px))}#ban p{margin-top:0;text-wrap:balance}
+#toast:not(:empty){max-width:min(700px,calc(100vw - 560px));text-wrap:balance}
+body:has(#chat.on) #hint{visibility:hidden}
+body:has(#dlg:not(.hide)) :is(#bar,#learn,#chlog,#loot){visibility:hidden}
+@media(max-width:1360px){body:has(#dlg:not(.hide)) #mini{visibility:hidden}#bars .bar#hp,#me .bar#xp{width:146px}#bars .bar#mp{width:136px}#bars .bar#st{width:128px}#bars .bar#fd{width:120px}}
+@media(max-width:1200px){#hotbar::before,#hotbar::after{display:none}}
+/* light words over the world get a dark strip, so they are readable on snow and sand too */
+#where:not(:empty),#hname:not(:empty),#bossbar span,#loot div,.tag:not(.say) b{background:rgba(38,18,10,.66);padding:1px 12px 3px}#where{width:max-content;max-width:176px;margin:0 auto}#bossbar span{display:inline-block;margin-bottom:4px;font-size:26px;line-height:1.1}#loot div{width:max-content;margin-inline-end:auto}.tag:not(.say) b{padding:1px 7px 2px}
+#tip{padding:3px 14px 5px}#tip i{color:#33701c}
+.ab kbd{font-size:18px;right:0;bottom:-6px}
+/* things that are locked or missing are paler, but can still be read */
+.row.un,.dia article.un{opacity:1;background:#f3c593}.row.un b,.dia article.un b{color:#7d4d2c}.row.un span,.dia article.un p{color:#80502f}.row.un .ic canvas{opacity:.55}.dia article.un{box-shadow:0 0 0 2px #cf9a6b}.dia article:not(.un){background:#fbdcb2}
+.rec.off>span>b{opacity:1;color:#80502f}.btn:disabled{filter:saturate(.45);opacity:1;color:#6f4a33!important}.chp .st small,#cbox #clock small,.wt .dimt{color:#69401f}input::placeholder{color:#94602f}
+/* prices */
+.row .btn:has(canvas[data-i=i_coin]){display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:84px;direction:ltr}.row .btn span{color:inherit;font-size:inherit;font-weight:inherit}
+/* a chest has no second page, so its window is as wide as its slots */
+.pan:has(#bagw):not(:has(.cft)){width:max-content;max-width:100%}.pan:has(#bagw):not(:has(.cft)) #bagw{grid-template-columns:auto}.pan:has(#bagw):not(:has(.cft)) h3{margin:8px 0 4px}.bk{max-height:min(calc(100dvh - 240px),532px)}
+.pan:not(:has(.cft)) .btools{max-width:calc(var(--sl)*9 + 24px)}
+/* the page goes on below */
+*{scrollbar-color:#8f5f3a #f0bd8a}
+.below{-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),rgba(0,0,0,.12));mask-image:linear-gradient(#000 calc(100% - 46px),rgba(0,0,0,.12))}
+.pan:has(.below)::after{content:"";position:absolute;left:50%;bottom:-15px;width:26px;height:14px;margin-left:-13px;background:#a8341c;clip-path:polygon(0 0,100% 0,50% 100%);animation:nud .8s steps(2) infinite;pointer-events:none}
+/* one thing at a time: while a window is open the game's own signs step aside */
+body:has(#veil:not(.hide)) #hud>*:not(#toast){visibility:hidden}
+#jtabs{display:flex;gap:8px;justify-content:center;margin:0 0 14px;padding-bottom:12px;border-bottom:3px solid #d9a878}
+#jtabs button{flex:1;max-width:190px;padding:7px 10px;font:inherit;font-weight:700;font-size:22px;border:0;background:#e0ae7c;color:var(--text);box-shadow:0 0 0 2px #8f5f3a;cursor:pointer}#jtabs button:hover{background:#fbdcb2}#jtabs .on{background:#fff0d4;color:var(--brick);box-shadow:0 0 0 2px #8f5f3a,inset 0 -5px #cf9a6b}
+#info:empty{display:none}
+#recs:not(.mini){display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;align-content:start;max-height:max(200px,min(calc(100dvh - 560px),430px))}#recs:not(.mini) .rec{margin:0;min-width:0}
