@@ -49,7 +49,7 @@ const S = { // everything saved
 const NEW = JSON.stringify(S);
 let running = false, paused = true, P, foes, shots, zones, parts, texts, animals, fx, boats, camels, boss, respawn, explored, toastQ = [], now = 0, weather = {k: 'clear', t: 30, p: 0};
 const wdmg = () => { const t = heldTool(); return (t && t.mx || 1) * (!t ? 0 : t.tool === 'sword' ? SWD[t.t] : t.tool === 'axe' ? SWD[t.t] * .7 : t.tool === 'spear' ? SWD[t.t] * .85 : t.tool === 'hammer' ? SWD[t.t] * 1.3 : t.tool === 'boom' ? 18 : t.tool === 'armor' ? 0 : (SWD[t.t] || 0) * .45); };
-const pw = k => !!(S.pw && S.pw[k]), maxHp = () => 80 + 14 * S.lvl + S.up.armor * 22 + (pw('gem') ? 40 : 0) + (hasAm('n_red') ? 40 : 0), maxMp = () => 40 + 7 * S.lvl + S.up.magic * 15, atk = () => (6 + 2.4 * S.lvl + wdmg() + atkBonus() + S.up.sword * 6) * (hasAm('amulet2') ? 1.15 : 1) * (hasAm('ring') ? 1.12 : 1) * (P && P.buff > 0 ? 1.4 : 1) * (1 + perk('might') * .08) * (pw('ember') ? 1.12 : 1) * (S.conf && S.fg === 0 ? 1.08 : 1), need = () => Math.round(48 + Math.pow(S.lvl, 1.72) * 38);
+const pw = k => !!(S.pw && S.pw[k]), maxHp = () => 80 + 14 * S.lvl + S.up.armor * 22 + (pw('gem') ? 40 : 0) + (hasAm('n_red') ? 40 : 0) + (hasAm('rl_crown') ? 60 : 0), maxMp = () => 40 + 7 * S.lvl + S.up.magic * 15, atk = () => (6 + 2.4 * S.lvl + wdmg() + atkBonus() + S.up.sword * 6) * (hasAm('amulet2') ? 1.15 : 1) * (hasAm('ring') ? 1.12 : 1) * (P && P.buff > 0 ? 1.4 : 1) * (1 + perk('might') * .08) * (pw('ember') ? 1.12 : 1) * (S.conf && S.fg === 0 ? 1.08 : 1), need = () => Math.round(48 + Math.pow(S.lvl, 1.72) * 38);
 
 const ABIL = {
   slash: {n: 'מכה', d: 'מכה עם מה שביד. המכה השלישית ברצף חזקה יותר ומעיפה את האויב.', cd: .28, mp: 0, i: 'i_slash', key: 'J'},
@@ -139,22 +139,22 @@ const MAIN = [
   {t: 'לדבר עם מנחם הדייג', id: 'wake', at: () => npcPos('fisher')},
   {t: 'לגרש את הסרטנים מהחוף', id: 'crabs', n: 3, foe: 'crab', at: () => shoreNear()},
   {t: 'לחזור למנחם', id: 'roll', at: () => npcPos('fisher')},
-  {t: 'לאסוף 5 בולי עץ. נעמדים ליד עץ ומחזיקים את העכבר לחוץ', have: 'wood', n: 5}, {t: 'להכין קרשים ואז שולחן עבודה. התיק נפתח עם E', have: 'bench', n: 1}, {t: 'להניח את השולחן, לפתוח אותו בקליק ימני ולהכין מכוש', have: 'pick1', n: 1}, {t: 'לחצוב 8 אבנים עם המכוש', have: 'stone', n: 8}, {t: 'ליצור חרב אבן בשולחן העבודה', have: 'sword2', n: 1},
+  {t: 'להציל את העגלון בדרך לעכו', id: 'amb'}, {opt: 1, t: 'להכין קרשים ואז שולחן עבודה. התיק נפתח עם E', have: 'bench', n: 1}, {opt: 1, t: 'להניח את השולחן, לפתוח אותו בקליק ימני ולהכין מכוש', have: 'pick1', n: 1}, {opt: 1, t: 'לחצוב 8 אבנים עם המכוש', have: 'stone', n: 8}, {opt: 1, t: 'ליצור חרב אבן בשולחן העבודה', have: 'sword2', n: 1},
   {t: 'ללכת דרומה בדרך ולגלות את עכו העתיקה', lm: 'akko'},
   {t: 'לדבר עם סמי סוחר התבלינים בעכו', id: 'run', at: () => npcPos('merchant')},
-  {t: 'להתיך נחושת בתנור וליצור חרב נחושת', have: 'sword3', n: 1},
-  {t: 'לרדת לקומה 5 במכרה שליד ראש הנקרה', chk: () => (S.mb || 0) >= 5, at: () => [MINE.ex, MINE.ey]},
+  {opt: 1, t: 'להתיך נחושת בתנור וליצור חרב נחושת', have: 'sword3', n: 1},
+  {opt: 1, t: 'לרדת לקומה 5 במכרה שליד ראש הנקרה', chk: () => (S.mb || 0) >= 5, at: () => [MINE.ex, MINE.ey]},
   {t: 'לעלות מזרחה אל סמטאות צפת', lm: 'safed'},
   {t: 'להרגיע את זקן היער בהרי הגליל', boss: 'treant'}, {t: 'להרגיע את אם הביצה בעמק החולה', boss: 'swamp'}, {t: 'להרגיע את הנשר הענק מעל גמלא', boss: 'griffon'}, {t: 'להרגיע את ענק הבזלת ברמת הגולן', boss: 'basalt'}, {t: 'להרגיע את דוב החרמון', boss: 'bear'},
-  {t: 'להשיג 2 חותמות משליטי המבוכים', chk: () => S.seals >= 2, at: () => dunNear()},
+  {opt: 1, t: 'להשיג 2 חותמות משליטי המבוכים', chk: () => S.seals >= 2, at: () => dunNear()},
   {t: 'להרגיע את מלך הסרטנים בחוף הכרמל', boss: 'crabking'},
   {t: 'לרדת לירושלים ולדבר עם ד״ר אלון. הוא קורא צפנים', id: 'archeo', at: () => npcPos('archeo')},
   {t: 'ללכת אל האור מתחת לחומות ירושלים', id: 'truth', at: () => truthPos()},
-  {t: 'להרגיע את שומר לכיש', boss: 'guardian'}, {t: 'ליצור חרב ברזל ליד סדן', have: 'sword4', n: 1},
+  {t: 'להרגיע את שומר לכיש', boss: 'guardian'}, {opt: 1, t: 'ליצור חרב ברזל ליד סדן', have: 'sword4', n: 1},
   {t: 'להרגיע את מלך המלח ליד ים המלח', boss: 'king'}, {t: 'להרגיע את תולעת החולות בנגב', boss: 'worm'},
   {t: 'להרגיע את נמר המדבר', boss: 'leopard'}, {t: 'להרגיע את עקרב הלבה ליד תמנע', boss: 'magma'},
-  {t: 'להשיג 5 חותמות משליטי המבוכים', chk: () => S.seals >= 5, at: () => dunNear()},
-  {t: 'ליצור את חרב האור. היא דורשת רסיס אור', have: 'sword5', n: 1},
+  {opt: 1, t: 'להשיג 5 חותמות משליטי המבוכים', chk: () => S.seals >= 5, at: () => dunNear()},
+  {opt: 1, t: 'ליצור את חרב האור. היא דורשת רסיס אור', have: 'sword5', n: 1},
   {t: 'לרדת לקומה 25 במכרה, אל הדלת עם אחד־עשר הסימנים', id: 'rain', chk: () => S.rain, at: () => [MINE.ex, MINE.ey]},
   {t: 'להביא את האבן אל אדון השרב, במכתש רמון', boss: 'sharav'},
   {t: `המים חזרו! נשאר לגלות את כל ${LANDMARKS.length} האתרים ואת שמונת המבוכים`}];
@@ -402,7 +402,7 @@ function spawner(dt) {
   for (const id in respawn) if (respawn[id] < now) { delete respawn[id]; for (const c of chunks.values()) for (const o of c.objs) if (o.id == id && o.dead && dist(o, P) > far && !placed.has((o.y >> 4) * MW + (o.x >> 4))) { o.dead = 0; o.stump = 0; o.dmg = 0; o.hits = OBJ[o.k][1]; } }
   if (dun) return; const Q0 = coop.center(), a = rnd(0, 6.28), x = Q0.x + Math.cos(a) * far, y = Q0.y + Math.sin(a) * far, t = tileAt(x, y); if (Q0 !== P && !coop.far({x, y}, far * .9)) return; if (blocked(x, y, 14, {}) || inside[Math.floor(y / TS) * MW + Math.floor(x / TS)] < 9) return;
   let safe = LANDMARKS.some(l => Math.hypot(l.x - x, l.y - y) < 230) || !!inVill(x, y, 90); if (!safe) for (const [i, p] of placed) if ((PLIGHT[p.k] || p.k === 'scare') && Math.hypot(i % MW * TS - x, Math.floor(i / MW) * TS - y) < 190) { safe = true; break; }
-  if (coop.linked) return; const early = S.quest < 5 && !night;
+  if (coop.linked) return; const early = S.quest < QRUN - 1 && !night;
   if (!early && !safe && !boss && foes.length < (raid() ? 13 : night || t === T.FLOOR ? 8 : 5) + (P.mount ? 2 : 0)) {
     let L = SPAWN[t]; if (t === T.SAND) { const la = latOf(y), c = la > 31.3 && (lonOf(x) - interp(COAST, la)) * KX < 30; L = c ? ['crab'] : SANDF; }
     if (S.quest === 6) { const q = shoreNear(); if (Math.hypot(q[0] - P.x, q[1] - P.y) < 640) L = [T.SAND, T.WET, T.SHALLOW].includes(t) ? ['crab'] : null; } // the first hunt: only what was asked for
