@@ -136,27 +136,27 @@ const levelAt = (x, y) => { const d = dunAt(x, y); if (d) { x = LM[d.k].x; y = L
 
 // ---- quests ----
 const MAIN = [
-  {t: 'לדבר עם מנחם הדייג', id: 'wake', at: () => npcPos('fisher')},
+  {t: 'לדבר עם מנחם', id: 'wake', at: () => npcPos('fisher')},
   {t: 'לגרש את הסרטנים מהחוף', id: 'crabs', n: 3, foe: 'crab', at: () => shoreNear()},
   {t: 'לחזור למנחם', id: 'roll', at: () => npcPos('fisher')},
   {t: 'להציל את העגלון בדרך לעכו', id: 'amb'}, {opt: 1, t: 'להכין קרשים ואז שולחן עבודה. התיק נפתח עם E', have: 'bench', n: 1}, {opt: 1, t: 'להניח את השולחן, לפתוח אותו בקליק ימני ולהכין מכוש', have: 'pick1', n: 1}, {opt: 1, t: 'לחצוב 8 אבנים עם המכוש', have: 'stone', n: 8}, {opt: 1, t: 'ליצור חרב אבן בשולחן העבודה', have: 'sword2', n: 1},
-  {t: 'ללכת דרומה בדרך ולגלות את עכו העתיקה', lm: 'akko'},
-  {t: 'לדבר עם סמי סוחר התבלינים בעכו', id: 'run', at: () => npcPos('merchant')},
+  {t: 'ללכת לעכו', lm: 'akko'},
+  {t: 'לדבר עם סמי הסוחר', id: 'run', at: () => npcPos('merchant')},
   {opt: 1, t: 'להתיך נחושת בתנור וליצור חרב נחושת', have: 'sword3', n: 1},
   {opt: 1, t: 'לרדת לקומה 5 במכרה שליד ראש הנקרה', chk: () => (S.mb || 0) >= 5, at: () => [MINE.ex, MINE.ey]},
-  {t: 'לעלות מזרחה אל סמטאות צפת', lm: 'safed'},
-  {t: 'להרגיע את זקן היער בהרי הגליל', boss: 'treant'}, {t: 'להרגיע את אם הביצה בעמק החולה', boss: 'swamp'}, {t: 'להרגיע את הנשר הענק מעל גמלא', boss: 'griffon'}, {t: 'להרגיע את ענק הבזלת ברמת הגולן', boss: 'basalt'}, {t: 'להרגיע את דוב החרמון', boss: 'bear'},
+  {t: 'לדבר עם סבתא רחל', id: 'safed', at: () => npcPos('granny')},
+  {t: 'להרגיע את זקן היער', boss: 'treant'}, {t: 'להרגיע את אם הביצה', boss: 'swamp'}, {t: 'להרגיע את נשר גמלא', boss: 'griffon'}, {t: 'להרגיע את ענק הבזלת', boss: 'basalt'}, {t: 'להרגיע את דוב החרמון', boss: 'bear'},
   {opt: 1, t: 'להשיג 2 חותמות משליטי המבוכים', chk: () => S.seals >= 2, at: () => dunNear()},
-  {t: 'להרגיע את מלך הסרטנים בחוף הכרמל', boss: 'crabking'},
-  {t: 'לרדת לירושלים ולדבר עם ד״ר אלון. הוא קורא צפנים', id: 'archeo', at: () => npcPos('archeo')},
-  {t: 'ללכת אל האור מתחת לחומות ירושלים', id: 'truth', at: () => truthPos()},
+  {t: 'להרגיע את מלך הסרטנים', boss: 'crabking'},
+  {t: 'לדבר עם ד״ר אלון', id: 'archeo', at: () => npcPos('archeo')},
+  {t: 'לגשת אל האיש עם הפנס', id: 'truth', at: () => truthPos()},
   {t: 'להרגיע את שומר לכיש', boss: 'guardian'}, {opt: 1, t: 'ליצור חרב ברזל ליד סדן', have: 'sword4', n: 1},
-  {t: 'להרגיע את מלך המלח ליד ים המלח', boss: 'king'}, {t: 'להרגיע את תולעת החולות בנגב', boss: 'worm'},
-  {t: 'להרגיע את נמר המדבר', boss: 'leopard'}, {t: 'להרגיע את עקרב הלבה ליד תמנע', boss: 'magma'},
+  {t: 'להרגיע את מלך המלח', boss: 'king'}, {t: 'להרגיע את תולעת החולות', boss: 'worm'},
+  {t: 'להרגיע את נמר המדבר', boss: 'leopard'}, {t: 'להרגיע את עקרב הלבה', boss: 'magma'},
   {opt: 1, t: 'להשיג 5 חותמות משליטי המבוכים', chk: () => S.seals >= 5, at: () => dunNear()},
   {opt: 1, t: 'ליצור את חרב האור. היא דורשת רסיס אור', have: 'sword5', n: 1},
-  {t: 'לרדת לקומה 25 במכרה, אל הדלת עם אחד־עשר הסימנים', id: 'rain', chk: () => S.rain, at: () => [MINE.ex, MINE.ey]},
-  {t: 'להביא את האבן אל אדון השרב, במכתש רמון', boss: 'sharav'},
+  {t: 'לרדת לקומה 25 במכרה, אל הדלת', id: 'rain', chk: () => S.rain, at: () => [MINE.ex, MINE.ey]},
+  {t: 'להביא את האבן אל אדון השרב', boss: 'sharav'},
   {t: `המים חזרו! נשאר לגלות את כל ${LANDMARKS.length} האתרים ואת שמונת המבוכים`}];
 const QROLL = MAIN.findIndex(q => q.id === 'roll'), QRUN = MAIN.findIndex(q => q.id === 'run');
 const QEND = MAIN.length - 1, QARC = MAIN.findIndex(q => q.id === 'archeo'), dunNear = () => { const L = DUNG.filter(d => !(S.dun[d.i] || {}).b).sort((a, b) => Math.hypot(a.ex - P.x, a.ey - P.y) - Math.hypot(b.ex - P.x, b.ey - P.y))[0]; return L ? [L.ex, L.ey] : null; };
@@ -172,7 +172,7 @@ const NPCS = [
 for (const n of NPCS) { if (n.nm) n.n = n.nm; n.x = LM[n.at].x + n.dx; n.y = LM[n.at].y + n.dy; }
 const npcPos = k => { const n = NPCS.find(n => n.k === k); return [n.x, n.y]; };
 const SIDE = {
-  orange: {t: 'להביא 6 תפוזים לסבתא רחל', n: 6, have: 'orange', ask: ['את האחות של תמר. אל תגידי לי, אני רואה לפי האף.', 'היא הייתה אוכלת אצלי ריבת תפוזים בכפית, ישר מהצנצנת. שלוש שנים לא הכנתי.', 'תביאי לי 6 תפוזים מהפרדסים ליד הים. בא לי להכין.'], done: ['שמתי שתי צנצנות בצד. אחת שלך. השנייה תחכה.', 'ועכשיו תאכלי. פלאפל, חם. לא בעמידה!'], give() { take('orange', 6); gain('falafel', 3); gain('coin', 60); }},
+  orange: {t: 'להביא 6 תפוזים לסבתא רחל', n: 6, have: 'orange', ask: ['היא הייתה אוכלת אצלי ריבת תפוזים בכפית, ישר מהצנצנת. שלוש שנים לא הכנתי.', 'תביאי לי 6 תפוזים מהפרדסים ליד הים. בא לי להכין.'], done: ['שמתי שתי צנצנות בצד. אחת שלך. השנייה תחכה.', 'ועכשיו תאכלי. פלאפל, חם. לא בעמידה!'], give() { take('orange', 6); gain('falafel', 3); gain('coin', 60); }},
   fish: {t: 'לדוג 4 מינים שונים של דגים', n: 4, ask: ['קחי את החכה שלי. לא את הטובה. ...טוב, את הטובה.', 'תחזיקי אותה מול מים ותלחצי התקפה. כשהמצוף שוקע לוחצים מהר, מחזיקים כדי למשוך, ומשחררים כשהדג מושך!', 'בכל ים יש דגים אחרים. תמצאי לי ארבעה מינים. רב לי עם גיסי על זה כבר עשר שנים.'], done: ['ארבעה. הוא אמר שיש פה שלושה. אני הולך להעיר אותו.', 'קחי את הקשת. אני דייג, מה לי ולקשת.'], give() { gain('bow3', 1); gain('arrow', 20); gain('coin', 120); }},
   seals: {t: 'להשיג 8 חותמות ממבוכים', n: 8, ask: ['תיזהרי, את עומדת על המאה התשיעית.', 'מתחת לשמונה אתרים בארץ יש מבוכים. בכל אחד חידה, ושליט ששומר על חותם. וראיתי שם גם דפים, קרועים, מיומן. כתב יד של מישהי צעירה וממהרת.', 'אני כבר לא נכנסת, הברכיים. תביאי לי את שמונת החותמות.'], done: ['רגע. תני לי לשבת. ...שלושים שנה חיפשתי את השמיני.', 'קחי את הקשת. היא אמורה להיות במוזיאון. אף אחד לא ישאל, אין מוזיאון.'], give() { gain('bow5', 1); gain('arrow', 40); gain('crystal', 10); gain('coin', 600); }},
   feed: {t: 'להאכיל 5 בעלי חיים בטבע', n: 5, ask: ['אתמול יעל עמדה מטר מהמים ולא שתתה. שעה עמדה. אני עמדתי איתה.', 'הן מפחדות מהכול עכשיו. תתקרבי לאט, עם תמר או תפוז ביד פתוחה. חמש חיות, ואני חייבת לך.'], done: ['היא שתתה. הרימה ראש, הסתכלה עליי, ושתתה עוד.', 'קחי גבישים מהמעיין. ואל תספרי שבכיתי, אני לובשת מדים.'], give() { gain('crystal', 4); gain('coin', 80); }},
@@ -435,7 +435,7 @@ function updPlayer(dt) {
   homeTick(dt); if (dun && dun.sub) { dun.t += dt; if (dun.tick) dun.tick(dt); return; } if (dun && dun.mine) return; if (dun) return updDungeon(dt);
   explored[Math.floor(P.y / 128) * EW + Math.floor(P.x / 128)] || reveal(); border(dt);
   for (const L of LANDMARKS) if (!S.disc.includes(L.k) && Math.hypot(L.x - P.x, L.y - 10 - P.y) < 135) { S.disc.push(L.k); if (coop.on) coop.ev({t: 'ds', k: L.k}); UI.banner(L.n, L.f, true); sfx('find'); addXp(30 + S.lvl * 8); if (LMAB[L.k] && !S.ab.includes(LMAB[L.k])) setTimeout(() => UI.toast('נפתח מתכון בשולחן העבודה: ' + ITEMS['sc_' + LMAB[L.k]].n), 3400); sideTick('disc'); const q = MAIN[S.quest]; if (q.lm === L.k) nextQuest(); save(); }
-  if (!boss && !P.dead) for (const k of BKEYS) { const q = MAIN.findIndex(m => m.boss === k); if (!S.boss.includes(k) && dist(P, {x: BOSSPOS[k][0], y: BOSSPOS[k][1]}) < 150) { if (S.quest < q) { if (now - (P.warn || -99) > 12) { P.warn = now; UI.toast(k === 'sharav' ? 'מחסום רוח חוסם את הדרך. צריך עוד אבני אור' : 'משהו ענק ישן כאן. עוד לא הגיע הזמן'); } } else startBoss(k); } }
+  if (!boss && !P.dead) for (const k of BKEYS) { const q = MAIN.findIndex(m => m.boss === k); if (!S.boss.includes(k) && dist(P, {x: BOSSPOS[k][0], y: BOSSPOS[k][1]}) < 150) { if (S.quest < q) { if (now - (P.warn || -99) > 12) { P.warn = now; UI.toast(gdWarn(k)); } } else startBoss(k); } }
 }
 function reveal() { const X = Math.floor(P.x / 128), Y = Math.floor(P.y / 128); for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) if (x * x + y * y < 14 && X + x >= 0 && X + x < EW && Y + y >= 0 && Y + y < EH) explored[(Y + y) * EW + X + x] = 1; UI.fog = true; }
 function shot(e, a, sp, col, r = 5, d = e.d) { shots.push({k: 'orb', foe: 1, x: e.x, y: e.y - (e.boss ? 30 : 14), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r, d, c: col, t: 3, arw: (FOES[e.k] || {}).bowm}); }
