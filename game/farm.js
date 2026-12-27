@@ -55,7 +55,7 @@ function gift(n, k) { const id = nid(n), fav = (NFAV[n.k] || []).includes(k); ta
   UI.dialog(n.k + 'P', n.n, [fav ? 'איזה כיף! איך ידעת מה להביא?' : 'איזה יופי, תודה רבה!', 'ידידות: ' + v + ' מתוך 10.' + (v < 5 ? ' אפשר להביא מתנה אחת ביום.' : '')], () => { if (was < 5 && v >= 5) { gain('crystal', 3); UI.banner(n.n + ' הוא כבר חבר שלך', n.shop || n.smith ? 'מעכשיו יש לך כאן הנחה של 15%' : 'קיבלת 3 גבישי אור'); } if (was < 10 && v >= 10) { const a = ['amulet1', 'amulet2', 'amulet3', 'amulet4'].find(k => !hasAm(k) && !count(k)); if (a) gain(a, 1); UI.banner('חברות אמיתית', n.n + ' נתן לך מתנה מיוחדת'); } save(); }); }
 let discount = n => (S.fr[nid(n)] || 0) >= 5 ? .85 : 1;
 // ---- days, shipping and the night of the Sharav ----
-const nightId = () => S.time > .5 ? S.day : S.day - 1, raid = () => isNight() && nightId() > 0 && nightId() % 5 === 4 && !dun;
+const nightId = () => S.time > .5 ? S.day : S.day - 1, raid = () => isNight() && nightId() > 0 && nightId() % 5 === 4 && nightId() % 12 !== 10 && !dun;
 let wasN = null, raidOn = false;
 function farmTick(dt) {
   if (hasAm('amulet3') && !P.dead) S.hp = Math.min(maxHp(), S.hp + dt * 1.3); const n = isNight(); if (wasN === null) { wasN = n; raidOn = raid(); return; }
