@@ -9,11 +9,6 @@
   const T = document.createElement('div'); T.id = 'btabs'; T.innerHTML = [['craft', 'i_hammer1', 'יצירה'], ['char', 'i_boot', 'נגה']].map(([k, i, n]) => `<button data-pg="${k}">${ic(ATLAS[i] ? i : 'i_axe1', 1)}${n}</button>`).join(''); W.children[0].append(T); icons(T); const show = () => { W.classList.toggle('char', page === 'char'); T.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.pg === page)); }; T.querySelectorAll('button').forEach(b => b.onclick = () => { page = b.dataset.pg; sfx('ui'); show(); }); show();
 }; }
 { const R = document.documentElement.style, f = () => { const b = q => Math.round($(q).getBoundingClientRect().bottom); if (b('#cbox') > 0) { R.setProperty('--cb', b('#cbox') + 'px'); R.setProperty('--qb', Math.max(b('#qbox'), b('#cbox')) + 'px'); } }, o = new ResizeObserver(f); o.observe($('#cbox')); o.observe($('#qbox')); addEventListener('resize', f); }
-// Nothing covers anything: the task card shows what fits above the map, and a page that goes on below says so.
-{ const card = $('#qbox'), adv = $('#adv'), more = document.createElement('p'); more.className = 'sd more'; let busy = 0;
-  const fit = () => { if (busy || !running || !card.children.length) return; busy = 1; const L = [...card.querySelectorAll('.sd:not(.more)')]; L.forEach(p => p.hidden = false); more.remove();
-    const end = $('#mini').getBoundingClientRect().top - 46 - (adv.classList.contains('go') ? adv.offsetHeight + 12 : 0), low = () => card.getBoundingClientRect().bottom > end; let n = 0;
-    if (end > 0 && low()) { card.append(more); while (n < L.length && (n < 1 || low())) { L[L.length - 1 - n++].hidden = true; more.textContent = `ועוד ${n} ביומן (${kl('KeyN')})`; } if (!n) more.remove(); } busy = 0; };
-  const q0 = UI.quest; UI.quest = function (fl) { q0.call(this, fl); fit(); }; addEventListener('resize', fit); new MutationObserver(() => adv.classList.contains('go') ? fit() : setTimeout(fit, 420)).observe(adv, {attributes: true, attributeFilter: ['class']}); new ResizeObserver(fit).observe($('#cbox'));
-  const s0 = UI.story; UI.story = function (tab) { s0.call(this, tab); const L = [...card.querySelectorAll('p:not(.more)')]; if (tab && tab !== 'pw' || !running || L.length < 2) return; const d = document.createElement('div'); d.innerHTML = '<h3>המשימות שלי</h3><ul class="tasks"></ul>'; for (const p of L) { const i = document.createElement('li'); i.textContent = p.textContent; d.lastChild.append(i); } $('#veil main .tabs').after(d); };
+// A page that goes on below says so.
+{
   setInterval(() => { if ($('#veil').classList.contains('hide')) return; for (const e of $('#veil').querySelectorAll('.pan main,#recs,.bk')) e.classList.toggle('below', e.scrollHeight - e.clientHeight - e.scrollTop > 12); }, 200); }

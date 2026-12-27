@@ -12,6 +12,4 @@
   const s0 = spr, b0 = sprB; spr = function (n, x, y, o = {}) { if (M[n] && draw(n, x, y, o)) return; const q = SMOKE[n]; if (q && Math.random() < .07 && !paused) puff(x + q[0] + rnd(-1, 1), y - q[1], 1, ['#d8cfc4', '#b8aca0', '#efe8dc'], 5, 26, 1.8); return s0(n, x, y, o); }; sprB = function (n, x, y, o = {}, b, s, cut) { if (M[n] && draw(n, x, y, o)) return; return b0(n, x, y, o, b, s, cut); };
 }
 
-{ // one notebook: the diary, the skills, the field book and the achievements are pages of the same thing
-  const PG = [['story', 'היומן'], ['skills', 'כישורים'], ['book', 'ספר השדה'], ['advs', 'הישגים']]; for (const [k] of PG) { const f0 = UI[k]; UI[k] = function (...a) { const r = f0.apply(this, a), m = $('#veil main'); if (!m || !running || $('#jtabs')) return r; const d = document.createElement('nav'); d.id = 'jtabs'; for (const [q, t] of PG) { const b = document.createElement('button'); b.className = q === k ? 'on' : ''; b.textContent = t + (q === 'skills' && perkFree() ? ` (${perkFree()})` : ''); b.onclick = () => { sfx('ui'); if (q !== k) UI[q](); }; d.append(b); } m.prepend(d); return r; }; } 
-}
+

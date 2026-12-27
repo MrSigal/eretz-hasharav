@@ -33,7 +33,7 @@ textarea,input,.fld input,#bq,#chat input{background:#fff0d4!important;color:var
 #hp i,#mp i,#st i,#fd i{width:var(--p,50%)!important}#hp u,#mp u,#st u,#fd u{width:var(--u,50%)!important}
 #hp{--b:#dc3a34}#mp{--b:#3aa99a}#st{--b:#58b53c}#fd{--b:#ec8f2e}#st.tired{--b:#a58c52}.bar>canvas{left:100%;bottom:auto;top:50%;translate:10px -50%;scale:.8}
 #hp b{left:8px;bottom:auto;top:50%;translate:0 -50%;font-size:18px;color:#fff}
-.bar#xp{position:absolute;left:112px;top:auto;margin:0;width:150px}#me .bar#xp{position:absolute!important;left:0;top:112px;bottom:auto;width:196px;height:8px;margin:0;box-shadow:0 0 0 2px #2e1a12!important;background:#4a2c1c;--b:#f1c232}
+.bar#xp{position:absolute;left:112px;top:auto;margin:0;width:150px}#me .bar#xp{position:absolute!important;left:0;top:88px;bottom:auto;width:196px;height:8px;margin:0;box-shadow:0 0 0 2px #2e1a12!important;background:#4a2c1c;--b:#f1c232}
 /* clock, map and task on the other side */
 #cbox{top:12px;right:12px;width:196px;border:0 solid transparent;border-width:16px 18px;border-image:var(--kw) stretch;border-image-width:26px;background:none;box-shadow:none;padding:52px 0 0;color:var(--text)}#cbox::before{top:-4px}#cbox u{top:8px}#cbox #clock,#cbox #clock b{color:var(--text)}#cbox #clock small{color:var(--soft)}#cbox #purse{background:#fff0d4;box-shadow:0 0 0 2px #8f5f3a;color:var(--brick)}
 #mini{top:auto;left:auto;right:12px;bottom:14px;width:176px;padding:0;border:0 solid transparent;border-width:14px;border-image:var(--kw) stretch;border-image-width:26px}#mini canvas{width:148px;height:148px;box-shadow:0 0 0 2px #2e1a12;background:#4a2c1c}#where{position:absolute;left:0;right:0;top:-46px;margin:0;color:var(--milk)}
@@ -105,7 +105,11 @@ body:has(#dlg:not(.hide)) :is(#bar,#learn,#chlog,#loot){visibility:hidden}
 .pan:has(.below)::after{content:"";position:absolute;left:50%;bottom:-15px;width:26px;height:14px;margin-left:-13px;background:#a8341c;clip-path:polygon(0 0,100% 0,50% 100%);animation:nud .8s steps(2) infinite;pointer-events:none}
 /* one thing at a time: while a window is open the game's own signs step aside */
 body:has(#veil:not(.hide)) #hud>*:not(#toast){visibility:hidden}
-#jtabs{display:flex;gap:8px;justify-content:center;margin:0 0 14px;padding-bottom:12px;border-bottom:3px solid #d9a878}
-#jtabs button{flex:1;max-width:190px;padding:7px 10px;font:inherit;font-weight:700;font-size:22px;border:0;background:#e0ae7c;color:var(--text);box-shadow:0 0 0 2px #8f5f3a;cursor:pointer}#jtabs button:hover{background:#fbdcb2}#jtabs .on{background:#fff0d4;color:var(--brick);box-shadow:0 0 0 2px #8f5f3a,inset 0 -5px #cf9a6b}
+/* the journal: one row of pages that stays on top, one size for all of them */
+.pan:has(#jtabs){width:min(1080px,100%);height:min(calc(100dvh - 44px),860px)}.pan:has(#jtabs) main{flex:1;padding-top:0}
+#jtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:0;z-index:3;margin:0 0 14px;padding:4px 2px 12px;border-bottom:3px solid #d9a878;background:#f7cfa0}
+#jtabs button{padding:7px 10px;font:inherit;font-weight:700;font-size:23px;border:0;background:#e0ae7c;color:var(--text);box-shadow:0 0 0 2px #8f5f3a;cursor:pointer;white-space:nowrap}#jtabs button:hover{background:#fbdcb2}#jtabs .on{background:#fff0d4;color:var(--brick);box-shadow:0 0 0 2px #8f5f3a,inset 0 -5px #cf9a6b}
+.jpage{padding:0 2px 26px}.jpage>h3{margin:22px 0 8px}.jpage>:first-child{margin-top:0}.jpage .bk{max-height:none;overflow:visible;margin-top:0}.jpage .nt{margin:0 0 10px}.jpage .rows.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jpage .rows.two .row{margin:0}.jpage .dia{gap:12px}.jpage .gl .ic{flex:0 0 52px;height:52px;overflow:hidden}
+#bar .ab kbd{left:auto;right:-4px;bottom:-6px;background:#2e1a12;color:#fff3d6;font-size:17px;line-height:1;padding:2px 6px 4px;min-width:20px;text-align:center;text-shadow:none}
 #info:empty{display:none}
 #recs:not(.mini){display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;align-content:start;max-height:max(200px,min(calc(100dvh - 560px),430px))}#recs:not(.mini) .rec{margin:0;min-width:0}

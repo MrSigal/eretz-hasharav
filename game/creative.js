@@ -6,14 +6,14 @@ let crTab = 'items', crQ = '';
   const f0 = hurtFoe; hurtFoe = function (e, d, ...r) { return f0(e, crOn() && CRO().kill && !e.duel ? 1e7 : d, ...r); };
   const w0 = wear; wear = function (n) { if (crOn() && CRO().full) return; return w0(n); };
   const m0 = move; move = function (e, dx, dy, r, m) { if (e === P && crOn()) { const C = CRO(), k = C.fast ? 4 : 1; if (C.fly) { P.x = clamp(P.x + dx * k, 60, MW * TS - 60); P.y = dun ? P.y + dy * k : clamp(P.y + dy * k, 60, MH * TS - 60); return; } if (k > 1) { for (let i = 0; i < k; i++) m0(e, dx, dy, r, m); return; } } return m0(e, dx, dy, r, m); };
-  const t0 = placeTick; placeTick = function (dt) { t0(dt); if (!crOn()) return; const C = CRO(); if (C.full) { S.hp = maxHp(); S.mp = maxMp(); S.st = 100; S.food = 100; P.tired = 0; } if (C.calm && foes.length && !dun && !RAID && !(ARENA.on)) foes = foes.filter(e => e.keep || e.dunBoss || e.rare); }; }
+  const t0 = placeTick; placeTick = function (dt) { t0(dt); if (!crOn()) return; const C = CRO(); if (C.full) { S.hp = maxHp(); S.mp = maxMp(); S.st = 100; P.tired = 0; } if (C.calm && foes.length && !dun && !RAID && !(ARENA.on)) foes = foes.filter(e => e.keep || e.dunBoss || e.rare); }; }
 const crGive = (k, n) => { const l = give(k, n); if (l) UI.toast('התיק מלא'); sfx('ui'); UI.hot(); };
 const crGo = f => { UI.close(); P.mount && dismount(); P.mount = null; if (dun && dun.sub) outSub(); dun = null; boss = null; foes = []; f(); unstick(P, 7, {}); S.x = P.x; S.y = P.y; };
 const crXY = (x, y) => crGo(() => travel({sx: x + 6, sy: y - 22}));
 function crPlaces() { const L = []; const add = (g, n, f, i) => L.push([g, n, f, i]);
   for (const v of VILL) add('כפרים וקיבוצים', v.n, () => crXY(v.x, v.y + 70)); for (const l of LANDMARKS) add('אתרים', l.n, () => crXY(l.sx, l.sy + 20));
   for (const D of DUNG) add('מבוכים', D.n, () => crGo(() => enterDun(D))); for (let f = 1; f <= 25; f += f === 1 ? 4 : 5) add('המכרה', 'קומה ' + f, () => crGo(() => { travel({sx: MINE.ex, sy: MINE.ey}); goFloor(f); }));
-  for (const c of CAVES) add('מערות', c.n || CTH[c.t]?.[1] || 'מערה', () => crXY(c.x, c.y + 26)); for (const s of SPOTS) add('מקומות מיוחדים', s.n || s.k, () => crXY(s.x, s.y + 40)); if (ISLE) add('מקומות מיוחדים', 'אי הצדף', () => crXY(ISLE.x, ISLE.y + 20)); if (WHIRL) add('מקומות מיוחדים', 'המערבולת', () => crGo(() => dive('kr')));
+  for (const c of CAVES) add('מערות', c.n || CTH[c.t]?.[1] || 'מערה', () => crXY(c.x, c.y + 26)); for (const s of SPOTS) if (!SPOTX[s.k]) add('מקומות מיוחדים', s.n || s.k, () => crXY(s.x, s.y + 40)); if (ISLE) add('מקומות מיוחדים', 'אי הצדף', () => crXY(ISLE.x, ISLE.y + 20)); if (WHIRL) add('מקומות מיוחדים', 'המערבולת', () => crGo(() => dive('kr')));
   MEMS.forEach((m, i) => add('הזיכרונות של תמר', m[0], () => crGo(() => enterMem(i)))); if (ARENA.x) add('מקומות מיוחדים', 'זירת הנחושת', () => crXY(ARENA.x, ARENA.y + 30)); return L; }
 UI.creative = function (tab) {
   crTab = tab || crTab; const C = CRO(), v = this.open('מצב יצירה', `<div class="tabs">${[['items', 'חפצים'], ['go', 'מקומות'], ['foes', 'מפלצות ובוסים'], ['me', 'הדמות'], ['world', 'העולם']].map(([k, n]) => `<button data-t="${k}" class="px ${k === crTab ? 'on' : ''}">${n}</button>`).join('')}</div><div id="crb"></div>`); panel = 'creative'; const B = $('#crb');

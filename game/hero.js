@@ -88,6 +88,6 @@ const ctrlDown = () => keys.ControlLeft || keys.ControlRight;
 function sprinting(dt, mov) {
   if (!mov) { P.stopT = (P.stopT || 0) + dt; if (P.stopT > .14) P.runL = false; } else P.stopT = 0; if (S.st <= 0) P.tired = true; if (P.tired && S.st > 28) P.tired = false;
   const want = mov && (ctrlDown() || P.runL || joy.run) && !P.swim && P.mount !== 'boat' && !P.fish && !P.dead && true; if (want && P.tired && now - (P.tm || -9) > 4) { P.tm = now; UI.toast('נגמר הכוח. רגע לנשום'); }
-  P.sprint = want && !P.tired; if (P.sprint) { S.st = Math.max(0, S.st - dt * (P.mount ? 9 : 13) * (1 - perk('lungs') * .2) * (pw('run') ? .8 : 1)); S.food = Math.max(0, S.food - dt * .14); } return P.sprint;
+  P.sprint = want && !P.tired; if (P.sprint) { S.st = Math.max(0, S.st - dt * (P.mount ? 9 : 13) * (1 - perk('lungs') * .2) * (pw('run') ? .8 : 1)); } return P.sprint;
 }
 addEventListener('beforeunload', e => { if (running && !coop.on) save(); if (running && (ctrlDown() || P && P.runL)) { e.preventDefault(); e.returnValue = ''; } }); // Ctrl+W would close the tab in the middle of a run

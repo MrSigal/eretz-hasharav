@@ -45,7 +45,7 @@ function orbs(x, y, n) { const c = Math.min(6, 1 + Math.floor(n / 6)); for (let 
 function updOrb(f, dt) { f.a += dt; const d = Math.hypot(P.x - f.x, P.y - 14 - f.y); if (f.a > .45 || f.t < 1) { const v = Math.min(420, 90 + f.a * 260); f.vx = (P.x - f.x) / (d || 1) * v; f.vy = (P.y - 14 - f.y) / (d || 1) * v; } else { f.vx *= 1 - 3 * dt; f.vy = f.vy * (1 - 3 * dt) + 60 * dt; } if (f.a > .45 && d < 10 || f.t < .1) { f.t = 0; addXp(f.n); if (AC && sfxOn) tone(900 + Math.random() * 500, AC.currentTime, .07, 'triangle', .06); } }
 // ---- charms and tool upgrades ----
 function wearCharm(i) { const s = S.slots[i]; if (!s) return; if (hasAm(s.k)) return UI.toast('הקמע הזה כבר עלייך'); let j = S.am.indexOf(null); const old = j < 0 ? S.am[j = 0] : null; S.am[j] = s.k; S.slots[i] = old ? {k: old, n: 1} : null; sfx('level'); UI.toast('ענדת: ' + ITEMS[s.k].n); UI.refresh(true); }
-const atkBonus = () => { const h = held(); return h && ['sword', 'axe', 'spear', 'hammer'].includes(ITEMS[h.k].tool) ? (h.e || 0) * 6 : 0; };
+const atkBonus = () => { const h = held(); return h && ['sword', 'axe', 'spear', 'hammer'].includes(ITEMS[h.k].tool) ? (h.e || 0) * 5 : 0; };
 const enchCost = s => ({crystal: 2 + (s.e || 0) * 2, iron: 1 + (s.e || 0)});
 function enchant() { const s = held(), I = s && ITEMS[s.k]; if (!I || !['sword', 'pick', 'axe', 'spade', 'spear', 'hammer'].includes(I.tool)) return 'צריך להחזיק ביד חרב, מכוש, גרזן או כלי חפירה'; if ((s.e || 0) >= 3) return 'הכלי כבר מחושל עד הסוף'; const c = enchCost(s); if (Object.keys(c).some(k => count(k) < c[k])) return 'חסרים חומרים'; for (const k in c) take(k, c[k]); s.e = (s.e || 0) + 1; s.d = I.dur; sfx('level'); puff(P.x, P.y - 20, 30, [GOLD, '#8fe3ff', CREAM], 80, 70, .8); return ''; }
 // ---- gifts ----

@@ -6,7 +6,7 @@ const CLUES = { // [what it answers: 0 where is Tamar, 1 who shut the gate, 2 wh
   ins: [2, 'ד״ר אלון', 'הילדים מכירים רק חצי מהשיר. את החצי השני מישהו מחק מהקיר.'], conf: [1, 'מנחם', 'הוא היה המפקד. הוא סגר. וכל הכפר ידע.'], worm: [0, 'תולעת החולות', 'מישהי שרה עמוק במכרה. היא עולה גבוה מדי בדיוק איפה שתמר עולה.'], rain: [0, 'קומה 25', 'שמיכה, נר שנגמר, ואבן עם הקול של תמר.']};
 const CLQ = [['איפה תמר?', () => S.song || S.end === 'heal' ? 'היא חזרה הביתה.' : S.rain ? 'הקול שלה בתוך האבן.' : ''], ['מי סגר את השער?', () => S.conf ? 'מנחם.' : ''], ['מה לקחו מהמכרה?', () => S.dec ? 'את האבן של שומר הגשם.' : '']];
 const clueN = () => Object.keys(CLUES).filter(k => (S.cl || {})[k]).length;
-function addClue(k) { if (!CLUES[k] || (S.cl ??= {})[k]) return; S.cl[k] = S.day + 1; setTimeout(() => running && (UI.toast('רמז חדש בלוח הרמזים (N)'), sfx('ui')), 2600); save(); }
+function addClue(k) { if (!CLUES[k] || (S.cl ??= {})[k]) return; S.cl[k] = S.day + 1; setTimeout(() => running && (UI.toast('רמז חדש ביומן (' + kl('KeyN') + ')'), sfx('ui')), 2600); save(); }
 const RHY = [['מי דופק לנו בשער?', () => 1], ['איש שכולו אש.', () => 1], ['מה נגיד לו? אין פה איש.', () => 1], ['שילך לחפש.', () => 1], ['מי תצא אליו בלילה?', () => S.boss.includes('guardian')], ['אחת שלא לקחה.', () => S.boss.includes('king')], ['מה תביא לו?', () => S.boss.includes('worm')], ['את שלו.', () => S.boss.includes('leopard')], ['ומה תגיד?', () => S.boss.includes('magma')], ['סליחה.', () => S.song || S.end === 'heal']];
 const rhyme = () => !S.dec ? '' : `<div class="rhy"><h3>השיר מהקיר</h3><div>${[RHY.slice(0, 4), RHY.slice(4)].map(L => `<p>${L.map(([t, f]) => f() ? t : '<i>. . . . . .</i>').join('<br>')}</p>`).join('')}</div></div>`;
 const ciph = t => [...t].reverse().join('');
@@ -27,7 +27,7 @@ function enterFirst(done) {
       this.gate = [px(end), sy(cy(end)) - 6];
     },
     tick(dt) {
-      P.hp0 = 1; S.food = 100; if (this.end) return; const L = 5, tail = this.hd - (L + 1) * 21, dx = tail - P.x;
+      P.hp0 = 1; if (this.end) return; const L = 5, tail = this.hd - (L + 1) * 21, dx = tail - P.x;
       if (this.ph === 0) {
         if (this.look > 0) { this.look -= dt; } else if (dx < 230) { this.hd += dt * 54; this.wk = (this.wk || 0) + dt; this.lt -= dt; if (this.lt < 0) { this.lt = rnd(3.2, 4.6); this.look = 3; sfx('ui'); if (AC) tone(392, AC.currentTime, .3, 'triangle', .08); } }
         if (this.hd > px(end)) { this.ph = 1; this.look = 0; this.hd = px(end); }
