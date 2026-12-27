@@ -115,3 +115,5 @@ body:has(#veil:not(.hide)) #hud>*:not(#toast){visibility:hidden}
 #recs:not(.mini){display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;align-content:start;max-height:max(200px,min(calc(100dvh - 560px),430px))}#recs:not(.mini) .rec{margin:0;min-width:0}
 
 .nw1{margin:0 0 .45em;padding-inline-start:.9em;position:relative;text-align:right}.nw1::before{content:'';position:absolute;inset-inline-start:0;top:.55em;width:6px;height:6px;background:#a8642c}
+body.bossing #qbox,body.bossing #learn{visibility:hidden}
+body.bossing #ban{top:auto!important;bottom:112px}

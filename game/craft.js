@@ -59,7 +59,7 @@ function matchGrid() {
 const slotOf = o => { const I = ITEMS[o.k], s = {k: o.k, n: o.n}; if (I.dur) s.d = o.d || I.dur; if (o.e) s.e = o.e; return s; };
 function useGrid() { for (let i = 0; i < 9; i++) if (cg[i] && --cg[i].n <= 0) cg[i] = null; addXp(1); sfx('place'); }
 let curFrom = null; const bagHome = {}; // every thing goes back to the square it was taken from
-const toBag = s => { const f = curFrom; if (f && s === cur && f[2] === s.k && !f[0][f[1]] && (f[0] === S.slots || box && f[0] === box.inv)) { f[0][f[1]] = {...s}; return; } const h = bagHome[s.k]; if (h != null && !S.slots[h] && !S.slots.some(q => q && q.k === s.k && q.n < stackOf(s.k) && !s.d)) { S.slots[h] = {...s}; return; } const l = give(s.k, s.n, s.d, s.e); if (l) drop(P.x, P.y, s.k, l, s.d, s.e); };
+let toBag = s => { const f = curFrom; if (f && s === cur && f[2] === s.k && !f[0][f[1]] && (f[0] === S.slots || box && f[0] === box.inv)) { f[0][f[1]] = {...s}; return; } const h = bagHome[s.k]; if (h != null && !S.slots[h] && !S.slots.some(q => q && q.k === s.k && q.n < stackOf(s.k) && !s.d)) { S.slots[h] = {...s}; return; } const l = give(s.k, s.n, s.d, s.e); if (l) drop(P.x, P.y, s.k, l, s.d, s.e); };
 function clearGrid() { for (let i = 0; i < 9; i++) if (cg[i]) { toBag(cg[i]); cg[i] = null; } }
 function layRecipe(r) { // the book lays the pieces out for you
   const at = r.cells.map(([x, y, k]) => [y * gn + x, k]), same = cg.filter(Boolean).length === at.length && at.every(([i, k]) => cg[i] && cg[i].k === k); if (!same) clearGrid(); if (!Object.keys(r[2]).every(k => count(k) >= r[2][k])) { if (!same) ghost = r; return false; } ghost = null; for (const [i, k] of at) { if (cg[i] && cg[i].n >= stackOf(k)) continue; take(k, 1); cg[i] ? cg[i].n++ : cg[i] = {k, n: 1}; } return true;

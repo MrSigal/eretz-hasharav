@@ -25,7 +25,7 @@ const RECIPES = [
   ['pick5', 1, {crystal: 3, iron: 1, stick: 2}, 'anvil'], ['sword5', 1, {crystal: 3, iron: 1, stick: 1}, 'anvil'], ['axe5', 1, {crystal: 3, iron: 1, stick: 2}, 'anvil'], ['spade5', 1, {crystal: 2, iron: 1, stick: 2}, 'anvil'], ['armor5', 1, {crystal: 7, iron: 2}, 'anvil']];
 const STN = {cook: 'סיר בישול', '': 'בידיים', bench: 'שולחן עבודה', furnace: 'תנור', anvil: 'סדן'};
 // slots
-const count = k => S.slots.reduce((a, s) => a + (s && s.k === k ? s.n : 0), 0);
+let count = k => S.slots.reduce((a, s) => a + (s && s.k === k ? s.n : 0), 0);
 function give(k, n = 1, dur, ench) { const m = stackOf(k); if (m > 1) for (const s of S.slots) if (s && s.k === k && s.n < m && n) { const q = Math.min(n, m - s.n); s.n += q; n -= q; } for (let i = 0; i < S.slots.length && n > 0; i++) if (!S.slots[i]) { const q = Math.min(n, m); S.slots[i] = {k, n: q}; if (ITEMS[k].dur) S.slots[i].d = dur || ITEMS[k].dur; if (ench) S.slots[i].e = ench; n -= q; } S.seen[k] = 1; return n; }
 function take(k, n) { if (count(k) < n) return false; for (let i = S.slots.length - 1; i >= 0 && n > 0; i--) { const s = S.slots[i]; if (s && s.k === k) { const q = Math.min(n, s.n); s.n -= q; n -= q; if (!s.n) S.slots[i] = null; } } return true; }
 const held = () => S.slots[S.sel], heldTool = () => { const h = held(), I = h && ITEMS[h.k]; return I && I.tool ? I : null; };
