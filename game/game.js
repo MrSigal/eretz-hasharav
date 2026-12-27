@@ -9,12 +9,14 @@ let AT = {};
 function joinAtlas(a, s) { // the heroine's sheet sits under the main one
   const c = document.createElement('canvas'); c.width = Math.max(a.width, s.width); c.height = a.height + s.height; const g = c.getContext('2d'); g.drawImage(a, 0, 0); g.drawImage(s, 0, a.height); for (const k in SCOUT) { const q = SCOUT[k].slice(); q[1] += a.height; if (/^h_s_(rest|walk|run)_5/.test(k)) q[8] = -1.02; ATLAS[k] = q; } return c;
 }
+// white, frozen and red: one small picture for each sprite that needs it, made the first time (a whole sheet for each took a lot of memory)
+const tintM = new Map(), TINTC = {w: ['#fff', 1], i: ['#8fe3ff', .55], r: ['#ff3b2f', .45]};
+function atSrc(m, f, x, y, w, h) { const I = AT[m + (f ? 'f' : '')]; if (I) return [I, x, y]; const T = TINTC[m]; if (!T) return [f ? AT.nf : AT.n, x, y]; const id = m + (f ? 'f' : '') + x + ',' + y; let c = tintM.get(id); if (!c || c.width !== w || c.height !== h) { c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(f ? AT.nf : AT.n, x, y, w, h, 0, 0, w, h); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = T[1]; g.fillStyle = T[0]; g.fillRect(0, 0, w, h); if (tintM.size > 700) tintM.clear(); tintM.set(id, c); } return [c, 0, 0]; }
 function buildAtlas(img) {
   const W = img.width, H = img.height, mk = f => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); f(g); return c; };
-  const tint = (col, a) => mk(g => { g.drawImage(img, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = a; g.fillStyle = col; g.fillRect(0, 0, W, H); });
   const flip = s => mk(g => { g.translate(W, 0); g.scale(-1, 1); g.drawImage(s, 0, 0); });
-  AT.n = mk(g => g.drawImage(img, 0, 0)); AT.w = tint('#fff', 1); AT.i = tint('#8fe3ff', .55); AT.r = tint('#ff3b2f', .45);
-  for (const k of ['n', 'w', 'i', 'r']) AT[k + 'f'] = flip(AT[k]); AT.W = W; AT.flip = flip; AT.a = null; AT.img = img;
+  AT.n = mk(g => g.drawImage(img, 0, 0)); tintM.clear();
+  AT.nf = flip(AT.n); AT.W = W; AT.flip = flip; AT.a = null; AT.img = img;
 }
 const ARMC = [null, ['#4a3222', '#7d5a36', '#a88050', '#cfa872'], ['#3c3e4c', '#646676', '#8c909c', '#b8bcc0'], ['#7a3422', '#b8602e', '#e08a4a', '#ffc58a'], ['#4a5268', '#8490a8', '#b8c4d2', '#eef4f6'], ['#1c6a94', '#38a8c4', '#74dce4', '#d8fcf8']];
 const plainC = c => { const q = document.createElement('canvas'); q.width = c.width; q.height = c.height; q.getContext('2d').drawImage(c, 0, 0); return q; }; // a copy the graphics card can keep
@@ -26,7 +28,7 @@ let armT = -1; function armorAtlas(t) { // recolours the hero's shirt to the arm
 function spr(name, x, y, o = {}) {
   const a = ATLAS[name]; if (!a) return; if (TINT && /^(h_|row_)/.test(name)) return sprTint(name, x, y, o); let [sx, sy, w, h, ax, ay] = a; if (o.flip) { sx = AT.W - sx - w; ax = w - ax; }
   const cut = o.sink || 0; if (o.a != null) G2.globalAlpha = o.a;
-  G2.drawImage(AT[(o.m || 'n') + (o.flip ? 'f' : '')], sx, sy, w, h - cut, Math.round(x - cam.x) - ax, Math.round(y - cam.y) - ay + cut, w, h - cut);
+  const [im, u, v] = atSrc(o.m || 'n', o.flip, sx, sy, w, h); G2.drawImage(im, u, v, w, h - cut, Math.round(x - cam.x) - ax, Math.round(y - cam.y) - ay + cut, w, h - cut);
   if (o.a != null) G2.globalAlpha = 1;
 }
 const shCache = {};
@@ -558,7 +560,7 @@ function drawFoe(e) {
   if (e.hp < e.max && !D.big) { const X = Math.round(e.x - cam.x) - 12, Y = Math.round(e.y - cam.y) - e.h - 7; G2.fillStyle = INK; G2.fillRect(X - 1, Y - 1, 26, 5); G2.fillStyle = '#5a2a34'; G2.fillRect(X, Y, 24, 3); G2.fillStyle = '#ff6a55'; G2.fillRect(X, Y, Math.ceil(24 * e.hp / e.max), 3); }
 }
 function drawFx(f) {
-  if (f.k === 'dead') { const a = ATLAS[f.n] || ATLAS[f.n.replace('wind', 'w0')]; if (!a) return; const q = 1 - f.t / f.T, h = Math.max(2, Math.round(a[3] * (1 - q * q * .85))), w = Math.round(a[2] * (1 + q * .3)); G2.globalAlpha = q < .25 ? 1 : 1 - q * .8; G2.drawImage(AT[(q < .25 ? 'w' : 'n') + (f.flip ? 'f' : '')], f.flip ? AT.W - a[0] - a[2] : a[0], a[1], a[2], a[3], Math.round(f.x - cam.x - w / 2), Math.round(f.y - cam.y - h), w, h); G2.globalAlpha = 1; return; }
+  if (f.k === 'dead') { const a = ATLAS[f.n] || ATLAS[f.n.replace('wind', 'w0')]; if (!a) return; const q = 1 - f.t / f.T, h = Math.max(2, Math.round(a[3] * (1 - q * q * .85))), w = Math.round(a[2] * (1 + q * .3)); G2.globalAlpha = q < .25 ? 1 : 1 - q * .8; const S9 = atSrc(q < .25 ? 'w' : 'n', f.flip, f.flip ? AT.W - a[0] - a[2] : a[0], a[1], a[2], a[3]); G2.drawImage(S9[0], S9[1], S9[2], a[2], a[3], Math.round(f.x - cam.x - w / 2), Math.round(f.y - cam.y - h), w, h); G2.globalAlpha = 1; return; }
   if (f.k === 'orb') { const X = Math.round(f.x - cam.x), Y = Math.round(f.y - cam.y), b = Math.floor(now * 8 + f.s) % 2; G2.fillStyle = INK; G2.fillRect(X - 2, Y - 3, 5, 7); G2.fillRect(X - 3, Y - 2, 7, 5); G2.fillStyle = b ? '#d9ffb0' : '#8fd14a'; G2.fillRect(X - 2, Y - 1, 5, 3); G2.fillRect(X - 1, Y - 2, 3, 5); G2.fillStyle = '#fff'; G2.fillRect(X - 1, Y - 1, 1, 1); return; }
   if (f.k === 'fall') return drawFall(f); if (f.k === 'shards') return drawShards(f); if (f.k === 'ringo') return drawRing(f); if (f.k === 'jump') return drawJump(f);
   if (f.k === 'arc') { const k = 1 - f.t / f.T, X = (f.o || P).x - cam.x, Y = (f.o || P).y - 14 - cam.y; for (let i = 0; i < 26; i++) { const q = i / 26, a = f.a + f.s * (-1.35 + 2.7 * q); if (q > k * 1.6 || q < k * 1.6 - .75) continue; const w = f.big ? 11 : 7; for (let r = f.R - w * Math.sin(q * 3.14); r < f.R; r += 2) { G2.fillStyle = r > f.R - 3 ? '#fff' : f.big ? GOLD : '#ffe3a8'; G2.fillRect(Math.round(X + Math.cos(a) * r), Math.round(Y + Math.sin(a) * r * .85), 2, 2); } } }

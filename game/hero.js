@@ -15,8 +15,8 @@ function drawHeld(k, x, y, ang, flip) {
 }
 // a sprite whose upper part sits lower by b (breathing) or leans by s (wind)
 function sprB(name, x, y, o = {}, b = 0, s = 0, cut = .6) {
-  if (!b && !s || TINT) return spr(name, x, y, o); const a = ATLAS[name]; if (!a) return; let [sx, sy, w, h, ax, ay] = a; if (o.flip) { sx = AT.W - sx - w; ax = w - ax; } const im = AT[(o.m || 'n') + (o.flip ? 'f' : '')], c = Math.round(h * cut), k = o.sink || 0, X = Math.round(x - cam.x) - ax, Y = Math.round(y - cam.y) - ay + k; if (o.a != null) G2.globalAlpha = o.a;
-  if (h - c - k > 0) G2.drawImage(im, sx, sy + c, w, h - c - k, X, Y + c, w, h - c - k); G2.drawImage(im, sx, sy, w, c, X + s, Y + b, w, c); if (o.a != null) G2.globalAlpha = 1;
+  if (!b && !s || TINT) return spr(name, x, y, o); const a = ATLAS[name]; if (!a) return; let [sx, sy, w, h, ax, ay] = a; if (o.flip) { sx = AT.W - sx - w; ax = w - ax; } const [im, u, v] = atSrc(o.m || 'n', o.flip, sx, sy, w, h), c = Math.round(h * cut), k = o.sink || 0, X = Math.round(x - cam.x) - ax, Y = Math.round(y - cam.y) - ay + k; if (o.a != null) G2.globalAlpha = o.a;
+  if (h - c - k > 0) G2.drawImage(im, u, v + c, w, h - c - k, X, Y + c, w, h - c - k); G2.drawImage(im, u, v, w, c, X + s, Y + b, w, c); if (o.a != null) G2.globalAlpha = 1;
 }
 const breath = (k = 0) => (now * .55 + k) % 1 < .5 ? 0 : 1;
 // ---- which pose ----
