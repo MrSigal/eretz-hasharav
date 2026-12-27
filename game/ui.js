@@ -53,7 +53,7 @@ const UI = {
       `);
   },
   move() { // carry a save between the browser and the installed game
-    const v = this.open('העברת שמירה', `<p style="margin-top:0">מעתיקים כאן, ומדביקים באותו מסך במשחק השני, בדפדפן או במחשב.</p><textarea id="svt" dir="ltr" rows="5" spellcheck="false" aria-label="קוד השמירה"></textarea><div class="act"><button class="btn alt px" id="sv1">להעתיק את השמירה שלי</button><button class="btn px" id="sv2">לטעון את מה שהדבקתי</button></div><p id="er"></p>`), t = $('#svt'), er = s => $('#er').textContent = s; let sure = false;
+    const v = this.open('העברת שמירה', `<p style="margin-top:0">מעתיקים כאן, ומדביקים באותו מסך במשחק השני, בדפדפן או במחשב.</p><textarea id="svt" dir="ltr" rows="5" spellcheck="false" aria-label="קוד השמירה"></textarea><div class="act"><button class="btn alt px" id="sv1">להעתיק את השמירה שלי</button><button class="btn px" id="sv2">לטעון את מה שהדבקתי</button></div><p id="er"></p>`), t = $('#svt'), er = s => ($('#er') || {}).textContent = s; let sure = false;
     $('#sv1').onclick = async () => { t.value = pack(); t.select(); try { await navigator.clipboard.writeText(t.value); er('הועתק. עכשיו מדביקים במשחק השני'); } catch (e) { er(document.execCommand('copy') ? 'הועתק. עכשיו מדביקים במשחק השני' : 'מסמנים הכול ומעתיקים עם Ctrl+C'); } };
     $('#sv2').onclick = () => { let d = null; try { d = migrate(JSON.parse(t.value)); } catch (e) {} if (!d || typeof d !== 'object' || !(d.lvl > 0) || !Array.isArray(d.slots) || !Number.isFinite(d.x) || !Number.isFinite(d.y)) return er('זה לא קוד שמירה תקין'); if (!sure) { sure = true; return er('זה יחליף את המשחק הנוכחי ברמה ' + S.lvl + '. עוד לחיצה כדי לאשר'); } coop.leave(); this.close(); d.wid = S.wid; start(d); save(); this.toast('השמירה נטענה'); };
   },
