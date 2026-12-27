@@ -1,6 +1,6 @@
-// The south is wide. Before the long way down to Jerusalem somebody waits by the road with a camel, wherever she is.
+// The south is wide. After the bear, with the first really long way ahead, somebody waits by the road with a camel, wherever she is.
 let AMR = null, amT = 6;
-const amOn = () => !S.whistle && S.quest >= MAIN.findIndex(q => q.boss === 'crabking') + 1 && !(coop.on && coop.guest);
+const amOn = () => !S.whistle && S.quest >= MAIN.findIndex(q => q.boss === 'crabking') && !(coop.on && coop.guest);
 function amGone() { if (!AMR) return; const i = NPCS.indexOf(AMR.n); if (i >= 0) NPCS.splice(i, 1); AMR = null; }
 function amTick(dt) {
   if (!amOn()) return amGone(); if (!running || !P || dun || P.dead || boss || film || scene) return;
