@@ -11,7 +11,7 @@ RECIPES.push(['cook', 1, {iron: 2, coal: 2}, 'bench'], ['can', 1, {copper: 3}, '
   ['amulet1', 1, {crystal: 4, fiber: 10, rope: 2}, 'anvil'], ['amulet3', 1, {crystal: 6, wood: 10, oil: 5}, 'anvil']);
 Object.assign(PSOLID, {crate: 1, cook: 1, scare: 1}); PLIGHT.cook = 58;
 const CROP = {wheat: {s: 'seeds', y: 'wheat', n: 2, r: .03, se: [1.7, 1, .8, .5]}, c_tomato: {s: 'tomatos', y: 'tomato', n: 3, r: .024, se: [1.5, 1.3, .7, .2], re: 1}, c_cucumber: {s: 'cucumbers', y: 'cucumber', n: 3, r: .034, se: [1.3, 1.3, .9, .2], re: 1}, c_melon: {s: 'melons', y: 'melon', n: 2, r: .014, se: [1, 1.8, .6, .1]}};
-const okPl = k => typeof k === 'string' && Object.hasOwn({...PSOLID, ...PLIGHT, ...CROP, tree: 1, rug: 1, chair: 1}, k);
+const okPl = k => typeof k === 'string' && (/^w_lf_[a-z]+$/.test(k) || Object.hasOwn({...PSOLID, ...PLIGHT, ...CROP, tree: 1, rug: 1, chair: 1}, k));
 const PRICE = {oldcoin: 80, boot: 1, pearl: 140, shell: 12, tomato: 14, cucumber: 11, melon: 42, salad: 40, wheat: 6, pita: 16, hummus: 40, falafel: 55, goldfish: 155, parrot: 18, bream: 15, bass: 13, tilapia: 12, carp: 10, fish: 16, grape: 6, orange: 7, date: 5, sabra: 6, oil: 16, fiber: 2, wood: 2, stone: 1, plank: 1, rcopper: 8, riron: 13, copper: 14, iron: 24, salt: 6, crystal: 60, cloth: 14, boot: 3, coal: 4};
 const clock = () => S.day + S.time, hasAm = k => (S.am || []).includes(k), near8 = (i, k, r) => { const x = i % MW, y = Math.floor(i / MW); for (const [j, p] of placed) if (p.k === k && Math.abs(j % MW - x) <= r && Math.abs(Math.floor(j / MW) - y) <= r) return true; return false; };
 const wet = p => p.w > clock() || weather.k === 'rain', cropRate = (i, p) => { const C = CROP[p.k]; return C.r * C.se[SEASON] * (wet(p) ? 2.2 : .7) * (near8(i, 'scare', 8) ? 1.3 : 1); };
