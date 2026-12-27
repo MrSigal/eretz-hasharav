@@ -85,9 +85,11 @@ function rope(x0, y0, x1, y1) { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)
 // ---- sprint ----
 let hitS = 0; // a few frames of near-freeze when a blow lands
 const ctrlDown = () => keys.ControlLeft || keys.ControlRight;
+// on the road, with nobody after her, running costs much less than in a fight
+const runCalm = () => !boss && !dun && !foes.some(e => e.agro && dist(e, P) < 320);
 function sprinting(dt, mov) {
   if (!mov) { P.stopT = (P.stopT || 0) + dt; if (P.stopT > .14) P.runL = false; } else P.stopT = 0; if (S.st <= 0) P.tired = true; if (P.tired && S.st > 28) P.tired = false;
-  const want = mov && (ctrlDown() || P.runL || joy.run) && !P.swim && P.mount !== 'boat' && !P.fish && !P.dead && true; if (want && P.tired && now - (P.tm || -9) > 4) { P.tm = now; UI.toast('נגמר הכוח. רגע לנשום'); }
-  P.sprint = want && !P.tired; if (P.sprint) { S.st = Math.max(0, S.st - dt * (P.mount ? 9 : 13) * (1 - perk('lungs') * .2) * (pw('run') ? .8 : 1)); } return P.sprint;
+  const want = mov && (ctrlDown() || P.runL || joy.run) && !P.swim && P.mount !== 'boat' && !P.fish && !P.dead && true; if (want && P.tired && (S.tired1 || 0) < 3 && now - (P.tm || -99) > 60) { P.tm = now; S.tired1 = (S.tired1 || 0) + 1; UI.toast('נגמר הכוח. רגע לנשום'); }
+  P.sprint = want && !P.tired; if (P.sprint) { S.st = Math.max(0, S.st - dt * (P.mount ? 9 : 13) * (runCalm() ? .4 : 1) * (1 - perk('lungs') * .2) * (pw('run') ? .8 : 1)); } return P.sprint;
 }
 addEventListener('beforeunload', e => { if (running && !coop.on) save(); if (running && (ctrlDown() || P && P.runL)) { e.preventDefault(); e.returnValue = ''; } }); // Ctrl+W would close the tab in the middle of a run
