@@ -8,7 +8,7 @@ Object.assign(FOES, {
 const EVK = {ev_moth: 'moon', ev_owl: 'moon', ev_shade: 'moon', ev_bit: 'moon', ev_kelp: 'storm', ev_dusty: 'dust', ev_ant: 'dust', ev_hyena: 'moon', ev_queen: 'locust', ev_boat: 'storm', ev_maw: 'dust'}, EVB = {moon: 'ev_hyena', locust: 'ev_queen', storm: 'ev_boat', dust: 'ev_maw'};
 for (const k in EVK) { const L = [0, 1, 2, 3, 4, 5, 6, 7]; for (const i of L) if (!ATLAS[k + '_a' + i]) ATLAS[k + '_a' + i] = ATLAS[k + '_a' + L.filter(j => ATLAS[k + '_a' + j]).pop()]; ATLAS[k + '_wind'] = ATLAS[k + '_a3']; ATLAS[k + '_atk'] = ATLAS[k + '_a6']; }
 const EVD = {
-  moon: {n: 'ירח אדום', sub: 'הארץ מתפרעת. ליד אש או בכפר הן לא נוגעות בך', big: 'היא צוחקת. לא ללכת אחרי הצחוק', c: '#c22a30', key: 'שן הצבועה', kd: 'מעכשיו רואים יותר רחוק בלילה.'},
+  moon: {n: 'ירח אדום', sub: 'המפלצות מתפרעות. ליד אש או בכפר הן לא נוגעות בך', big: 'היא צוחקת. לא ללכת אחרי הצחוק', c: '#c22a30', key: 'שן הצבועה', kd: 'מעכשיו רואים יותר רחוק בלילה.'},
   locust: {n: 'מכת הארבה', sub: 'להדליק את ערמות הקש. הם בורחים מעשן', big: 'היא באה לגמור את מה שנשאר', c: '#c98a2c', key: 'כנף הענבר', kd: 'כל קציר נותן מעכשיו עוד אחד.'},
   storm: {n: 'סערה מהים', sub: 'הים פולט ארגזים. להגיע אליהם לפני מה שיוצא מהמים', big: 'הסירה הזאת לא ריקה', c: '#8fa39a', key: 'מצוף הזכוכית', kd: 'הכוח חוזר מעכשיו מהר יותר.'},
   dust: {n: 'קיר האבק', sub: 'בפנים שקט. משהו הולך שם, עם פעמון', big: 'האדמה נפתחת', c: '#d49a49', key: 'ורד המדבר', kd: 'חול כבר לא מאט אותך.'}};
