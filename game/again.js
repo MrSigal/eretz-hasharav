@@ -6,7 +6,11 @@ const OPTQ = [ // [after this quest, what to do, done?, reward]
   {q: 'bear', t: 'להשיג 2 חותמות משליטי המבוכים', ok: () => S.seals >= 2, re: [['crystal', 5], ['frag', 1]]},
   {q: 'guardian', t: 'ליצור חרב ברזל ליד סדן', ok: () => ['sword4', 'sword5'].some(k => S.seen[k] || count(k)), re: [['coin', 300], ['p_str', 3]]},
   {q: 'magma', t: 'להשיג 5 חותמות משליטי המבוכים', ok: () => S.seals >= 5, re: [['frag', 2], ['ruby', 2]]},
-  {q: 'magma', t: 'ליצור את חרב האור. היא דורשת רסיס אור', ok: () => S.seen.sword5 || count('sword5'), re: [['star', 2], ['crystal', 10]]}];
+  {q: 'magma', t: 'ליצור את חרב האור. היא דורשת רסיס אור', ok: () => S.seen.sword5 || count('sword5'), re: [['star', 2], ['crystal', 10]]},
+  // the long way down to the door, in steps along the journey (new ones only at the end: worlds remember them by their place in the list)
+  {q: 'crabking', t: 'לרדת לקומה 10 במכרה. מקומה 5 ומטה יש מעלית', ok: () => (S.mb || 0) >= 10, re: [['crystal', 4], ['gold', 1]]},
+  {q: 'king', t: 'לרדת לקומה 15 במכרה', ok: () => (S.mb || 0) >= 15, re: [['frag', 1], ['ruby', 1]]},
+  {q: 'leopard', t: 'לרדת לקומה 20 במכרה', ok: () => (S.mb || 0) >= 20, re: [['frag', 1], ['ruby', 2], ['p_heal', 2]]}];
 for (const o of OPTQ) o.i = MAIN.findIndex(m => o.q === m.lm || o.q === m.id || o.q === m.boss);
 function optTick() { if (!running || !S.oq) return; OPTQ.forEach((o, i) => { if (S.oq[i] || S.quest <= o.i || !o.ok()) return; S.oq[i] = 1; for (const [k, n] of o.re) gain(k, n); addXp(60 + S.lvl * 14); sfx('level'); UI.toast('משימת רשות הושלמה: ' + o.t.split('.')[0]); UI.quest(true); save(); }); }
 { const n0 = nextQuest; nextQuest = function () { n0(); while (MAIN[S.quest].opt) S.quest++; const q = MAIN[S.quest]; if (q.lm && S.disc.includes(q.lm) || q.boss && S.boss.includes(q.boss)) return nextQuest(); UI.quest(); save(); };
