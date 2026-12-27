@@ -83,7 +83,8 @@ const ANIM = {ibex: ['יעל', 60, 10], gazelle: ['צבי', 78, 9], hyrax: ['ש�
 
 // ---- sound (synthesised) ----
 let AC, master, musicOn = true, sfxOn = true, mNext = 0, mStep = 0;
-function initAudio() { if (AC) { AC.resume(); return; } try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = .5; master.connect(AC.destination); setupMix(); } catch (e) {} }
+function soundOut() { master = AC.createGain(); master.gain.value = .95; const h = AC.createBiquadFilter(), c = AC.createDynamicsCompressor(), o = AC.createGain(); h.type = 'highshelf'; h.frequency.value = 2200; h.gain.value = 5; c.threshold.value = -14; c.knee.value = 10; c.ratio.value = 6; c.attack.value = .004; c.release.value = .16; o.gain.value = .8; master.connect(h).connect(c).connect(o).connect(AC.destination); }
+function initAudio() { if (AC) { AC.resume(); return; } try { AC = new (window.AudioContext || window.webkitAudioContext)(); soundOut(); setupMix(); } catch (e) {} }
 function tone(f, t, d, ty, v, f2) { if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(); o.type = ty; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(OUT || busS || master); o.start(t); o.stop(t + d + .02); }
 let nbuf; function noise(t, d, v, f) { if (!AC) return; if (!nbuf) { nbuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const b = nbuf.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1; } const s = AC.createBufferSource(), g = AC.createGain(), q = AC.createBiquadFilter(); s.buffer = nbuf; q.type = 'bandpass'; q.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(q).connect(g).connect(OUT || busS || master); s.start(t, Math.random() * .5); s.stop(t + d); }
 function sfx(k) {
