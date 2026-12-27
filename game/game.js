@@ -295,7 +295,7 @@ function useHeld() { // place, plant, till or eat what is in hand
   if (PWIDE[k] && blocked(P.x, P.y, 7, {})) unstick(P, 7, {}); if (placed.has(i)) { const q = placed.get(i); coop.ev({t: 'pl', i, p: q.k}); if (coop.guest && SHARE[q.k]) { q.lock = q.own = 1; q.inv = undefined; } } take(h.k, 1); sfx('place'); puff(x, y, 6, ['#e9cf94', '#a5794a'], 40, 20, .3); UI.hot();
 }
 let growT = 0; function grow(dt) { if (coop.guest) return; growT -= dt; if (growT > 0) return; growT = 2; for (const [i, p] of placed) { if (CROP[p.k] && p.g < 2 && Math.random() < cropRate(i, p)) { p.g++; if (coop.on) coop.ev({t: 'gw', i, g: p.g}); } if (p.k === 'tree' && Math.random() < .02) { p.a = (p.a || 0) + 1; if (p.a > 1) { placed.delete(i); const x = (i % MW) * TS + 8, y = Math.floor(i / MW) * TS + 10, c = getChunk(x >> 8, y >> 8), id = 9e6 + i; const k = pick(['oak', 'olive', 'orange', 'pine']); (S.gt ??= {})[i] = k; if (coop.on) coop.ev({t: 'gt', i, k}); c.objs.push({k, x, y, r: 6, hits: 4, id, shake: 0, flip: i % 2 > 0}); } } } }
-function whistle() { if (dun || P.dead) return; if (!S.whistle) return UI.toast('עוד אין לך משרוקית. סאלם בבאר שבע נותן אחת למי שעוזר לו'); const c = {x: P.x + 30, y: P.y + 4, flip: false}; if (P.mount) return; unstick(c, 9, {land: 1}); camels[0] = c; puff(c.x, c.y, 20, ['#e8c27a', '#fff3d6'], 60, 30); sfx('dash'); }
+function whistle() { if (dun || P.dead) return; if (!S.whistle) return UI.toast('עוד אין לך גמל. אחרי דוב החרמון מחכה לך אחד, ואפשר לקבל גם מסאלם בבאר שבע'); const c = {x: P.x + 30, y: P.y + 4, flip: false}; if (P.mount) return; unstick(c, 9, {land: 1}); camels[0] = c; puff(c.x, c.y, 20, ['#e8c27a', '#fff3d6'], 60, 30); sfx('dash'); }
 
 // ---- interaction ----
 let prompt = null;
