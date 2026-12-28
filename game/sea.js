@@ -15,7 +15,7 @@ function seNew() {
 function seEnd(n = 60) { SE = null; seT = rnd(n * .6, n * 1.2); }
 function seGift(L) { for (const [k, n] of L) gain(k, n); }
 function seaTick(dt) { seS();
-  if (dun || !running || coop.linked || boss || EV && EV.k === 'storm') { if (SE && !(SE.k === 'raft' && SE.s)) SE = null; return; } const row = P.mount === 'boat'; if (row) { const dx = P.x - (P.bx8 ?? P.x), dy = P.y - (P.by8 ?? P.y); if (Math.hypot(dx, dy) > .3) { P.bx9 = dx; P.by9 = dy; } P.bx8 = P.x; P.by8 = P.y; }
+  if (dun || !running || seHush() || boss || EV && EV.k === 'storm') { if (SE && !(SE.k === 'raft' && SE.s)) SE = null; return; } const row = P.mount === 'boat'; if (row) { const dx = P.x - (P.bx8 ?? P.x), dy = P.y - (P.by8 ?? P.y); if (Math.hypot(dx, dy) > .3) { P.bx9 = dx; P.by9 = dy; } P.bx8 = P.x; P.by8 = P.y; }
   if (!SE) { if (!row || !seOpen(P.x, P.y, 90) || P.fish || P.dead) return; if ((seT -= dt) < 0) { seT = 6; seNew(); } return; } const E = SE, d = Math.hypot(E.x - P.x, E.y - P.y); E.t += dt;
   if (E.k === 'raft' && E.s) { E.x = P.x; E.y = P.y; if (!row && !P.swim) { const q = E.p, h = E.h; h.x = P.x + (P.flip ? 20 : -20); h.y = P.y + 2; unstick(h, 6, {}); UI.dialog(q[0] + 'P', q[1], [q[3]], () => { S.sea.raft = (S.sea.raft | 0) + 1; S.sea.day = S.day; seGift([['coin', 90 + S.lvl * 14], ['pearl', 1]]); addXp(50 + S.lvl * 10); sfx('find'); if (GRP.length < 4 && !blocked(h.x, h.y, 6, {})) GRP.push({p: [person(q[0], h.x, h.y, {n: q[1]})], sp: 30, st: 'go', t: 0, sit: 0, re: 1}); save(); }); seEnd(80); } return; }
   if (d > 900 || E.t > 150) return seEnd(20);
